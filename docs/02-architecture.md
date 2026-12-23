@@ -178,9 +178,9 @@ The same container serves the API and the built React page, so there is one addr
 | Vector index | None yet | Comparing 563 vectors takes a few milliseconds, and exact search misses nothing | HNSW: add it when a collection reaches tens of thousands |
 | Keyword ranking | BM25, written in SQL | Postgres' own ranking ignores how rare a word is. [Measured](05-evaluation.md#search) | An extension or Elasticsearch |
 | Agent framework | An own loop of about 40 lines | Every message is visible and testable | LangGraph: right when runs must pause for days, branch, or resume |
-| Default method | Fixed workflow, one model call | The evidence is known in advance, so there is little to plan | The agent is built in and measured, and one setting away |
+| Default method | Rules, then one model call | [Behind the rules](05-evaluation.md#results-naming-the-cause), the agent solved one fault more of 20, and read eight times the tokens | The agent is built in, one setting away. To be decided again with a stronger model |
 | Model client | One small client for the OpenAI format | Gemini, OpenAI, Groq, Ollama and llama.cpp all speak it | One SDK for each provider, or LiteLLM |
-| Embeddings | A 23 MB model inside the server | No key, no cost, no failure logs sent to anyone, the same result every time | An embedding API: better quality, a second thing that can fail |
+| Embeddings | A 23 MB model inside the server | No key, no cost, no failure logs sent to anyone | An embedding API: better quality, a second thing that can fail |
 | Background work | A table as queue | Survives a restart and needs no new system | FastAPI's background tasks lose jobs on a restart. Celery and Redis fit several servers |
 | Database access | Plain SQL with psycopg | The hard parts are SQL anyway: vectors, BM25, locks | An ORM |
 | Live updates | Server-sent events | One direction is enough, over plain HTTP | WebSockets |
