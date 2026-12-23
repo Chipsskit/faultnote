@@ -134,7 +134,9 @@ repeat at most 6 times:
 - It called tools that do not exist. The error text lists the real ones, and the model goes on.
 - It wrote broken JSON into a tool call. The loop explained the mistake, but sent the broken text back as part of the conversation, and the server refused everything with status 500. Now `_readable()` replaces it first.
 
-**Why the workflow is the default.** Every failure has the same nine kinds of evidence, and all of them fit into one prompt. There is nothing to plan. The agent would pay off with evidence that is expensive or too large to send, such as server logs or the whole source code. It stays in the product as a setting, and the evaluation compares both.
+**Which one is better?** The workflow looked like the obvious choice: every failure has the same nine kinds of evidence, all of them fit into one prompt, and there is nothing to plan. With the tiny model, the agent won. It got 45% of the unseen faults right, the single call 15%. It seems to help a weak model to read one thing at a time.
+
+Behind the rules, the difference shrinks to one fault in 20 (60% against 55%), and the agent reads eight times as many tokens. So the workflow stays the default until a stronger model has been measured, and the agent is one line in `.env`: `FAULTNOTE_TRIAGE_METHOD=agent`. The agent should also pay off with evidence that is too large to send at once, such as server logs or source code.
 
 **Why not several agents.** They would talk about the same nine facts, with more calls and more ways to fail.
 

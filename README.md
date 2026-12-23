@@ -47,13 +47,23 @@ I broke two small apps on purpose, 36 times, so the true causes are known. Rules
 | Rules on clear signs, else ask | 55% | 45% | 0% |
 | Model, error text only (qwen3-0.6b) | 10% | 90% | 0% |
 | Model, all evidence, second prompt (qwen3-0.6b) | 15% | 70% | 15% |
+| Agent that picks its evidence (qwen3-0.6b) | 45% | 45% | 10% |
 | Rules first, then the model (qwen3-0.6b) | 55% | 30% | 15% |
+| Rules first, then the agent (qwen3-0.6b) | 60% | 30% | 10% |
 
 Qwen3 0.6B is one of the smallest models that can use tools. Its numbers show what the rules and checks do for a weak model, not what a good model can do.
 
 <!-- end of evaluation -->
 
-**What I learned from it.** Rules that answer only on clear signs were never wrong on any of the 36 faults. The model gets what they leave, and those are the hard cases. The tiny model named the right cause for 2 of those 9, and both times without a quote that held. The checks turned 4 of its 7 wrong answers into questions for a person. So a model has to earn its place here, and `make eval` shows whether yours does.
+**What the numbers show.**
+
+- Collecting evidence matters most. The same kind of rules got from 50% to 80% with it.
+- Rules that answer only on clear signs were never wrong on any of the 36 faults.
+- A model has to earn its place behind such rules. The tiny one hardly does: of the 9 hard cases they left, it solved none in one call, and one as an agent. `make eval` shows how yours does.
+
+The faults and the rules come from the same author, so faults from somebody else would be a harder test.
+
+![The results page: one bar for each method, split into right, asked a person, and wrong.](docs/screenshots/quality.png)
 
 More: [how it was measured and where it fails](docs/05-evaluation.md).
 
@@ -91,7 +101,7 @@ make gate       # replays recorded model answers and fails when a change made th
 make eval       # measures everything again with your own model
 ```
 
-154 backend, 26 component and 41 browser tests. To see whether they notice anything, 14 bugs were planted in the backend, and each made a test fail. The [quality report](docs/07-quality-report.md) lists what was checked and what was not.
+160 backend, 26 component and 41 browser tests. To see whether they notice anything, 16 bugs were planted in the backend, and each made a test fail. The [quality report](docs/07-quality-report.md) lists what was checked and what was not.
 
 ## Read more
 

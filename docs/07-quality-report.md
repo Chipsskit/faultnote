@@ -6,11 +6,11 @@ What was checked, how, and what was not. State of 23 December 2026.
 
 | Area | Check | Result |
 | --- | --- | --- |
-| Backend | 154 tests with a real Postgres, 98% of the lines and branches covered | All pass |
+| Backend | 160 tests with a real Postgres, 98% of the lines and branches covered | All pass |
 | Page | 26 component tests, 90% of the statements covered | All pass |
 | Browser | 41 browser tests against the real server, with a stand-in for the model | All pass |
 | Accessibility | axe on five screens, light and dark, desktop and phone | No violations found. axe finds only a part of all problems |
-| Do the tests notice bugs? | 14 bugs were planted in the backend, one after another | All 14 made a test fail. For three of them, the test was added after a first round had missed them |
+| Do the tests notice bugs? | 16 bugs were planted in the backend, one after another | All 16 made a test fail. For three of them, the test was added after a first round had missed them |
 | Types and style | mypy in strict mode, Ruff, TypeScript in strict mode, oxlint | Clean |
 | Clean copy | A fresh clone was installed, filled, built, started and opened | Works. Docker was replaced by a local Postgres |
 | Secrets | The history was searched for keys and passwords | Nothing found, apart from the local database password and planted fakes in tests |

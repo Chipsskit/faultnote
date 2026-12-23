@@ -20,6 +20,7 @@ METHODS = {
     "workflow-v2": "Model, all evidence, second prompt",
     "agent-v2": "Agent that picks its evidence",
     "cascade-v2": "Rules first, then the model",
+    "cascade_agent-v2": "Rules first, then the agent",
 }
 
 
@@ -74,12 +75,12 @@ async def _answer(services: Services, item: EvalCase, method: str, model: Record
         model=model,
         prompts_dir=settings.prompts_dir,
         prompt_version="v2" if name == "model" else version,
-        method="agent" if name == "agent" else "workflow",
+        method="agent" if "agent" in name else "workflow",
         search_docs=services.triage(keep).search_docs,
         on_step=keep,
         evidence_budget=settings.evidence_budget_chars,
         max_steps=settings.agent_max_steps,
-        rules_first=name == "cascade",
+        rules_first="cascade" in name,
         only=("error", "test") if name == "model" else None,  # the same prompt, blind to the rest
     )
     checked = (await triage.explain(item.case)).verdict

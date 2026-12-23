@@ -27,7 +27,7 @@ One fault can break five tests. It counts once, with its biggest failure group. 
 
 **Three numbers instead of one.** An answer is right, wrong, or passed to a person. A wrong cause can send a real bug to nobody. Asking costs a few minutes. A single accuracy number would hide that difference.
 
-**Eight methods**, from trivial to complex. Rules are the baseline: a model that does not beat them is not worth its cost.
+**Nine methods**, from trivial to complex. Rules are the baseline: a model that does not beat them is not worth its cost.
 
 **The model.** Qwen3 0.6B, an open model with 0.6 billion parameters, on two CPU cores. It is one of the smallest models that can use tools. It was the only one within reach, since the workspace had no access to a hosted model. **These numbers show that the pipeline works and what the checks do. They do not show what a good model can do.** See [Run it yourself](#run-it-yourself).
 
@@ -42,8 +42,9 @@ The loan desk, 20 faults that nothing was tuned on:
 | Rules on clear signs, else ask | 55% | 35 to 75% | 45% | 0% |
 | Tiny model, error text only | 10% | 0 to 25% | 90% | 0% |
 | Tiny model, all evidence | 15% | 0 to 30% | 70% | 15% |
-| Tiny agent that picks its evidence | <<AGENT_TEST>> |
+| Tiny agent that picks its evidence | 45% | 25 to 65% | 45% | 10% |
 | Rules first, then the tiny model | 55% | 35 to 75% | 30% | 15% |
+| Rules first, then the tiny agent | 60% | 40 to 80% | 30% | 10% |
 
 **Evidence matters more than the method.** The same kind of plain rules got 50% from the error text and 80% from all evidence. That is the case for collecting the page, the network and the commit.
 
@@ -52,6 +53,10 @@ The loan desk, 20 faults that nothing was tuned on:
 **The tiny model did not help.** It got the 9 faults the rules had left. These are the questions that need reading: did the app change on purpose? It named the right cause for 2 of them, both times without a quote that held. A model like this should stay switched off, and that is why FaultNote also works without one.
 
 **What the rules cannot do.** On those same 9 faults, the rules that always answer were right 5 times. They look for words like "rename" or "update" in the commit. The commit "Apply the January lending policy: income multiple 40, was 48" changes the page on purpose without such a word, and the rules called it a bug. A person sees it at once. This is the gap a good model has to fill. It is also why the rules lost 14 points between the shop (94%) and the loan desk (80%): three of their four mistakes there are changes made on purpose.
+
+**The agent beat the single call, at a price.** The same tiny model got 45% right when it fetched the evidence piece by piece, and 15% when it got everything at once. On the shop, the gap was small: 25% against 19%. A likely reason is that a small model loses track in a long prompt. That is a guess, not something this test shows. The agent read about 9,500 tokens for each failure instead of 1,200, in 4.8 calls instead of one.
+
+**Behind the rules, most of that advantage is gone.** The agent is strong where the rules are strong too: dead servers and slow answers. On the 9 hard faults it got 1 right, 2 wrong, and asked 6 times. The single call got 0, 3 and 6. The one it solved is a good one, though: a test database that was never filled, which no rule had recognised.
 
 **The first prompt against the second,** on the shop: 25% right and 69% wrong became 19% right and 19% wrong. The second prompt is better because it is wrong less often, not because it is right more often. One number for accuracy would have called it worse.
 
@@ -120,7 +125,7 @@ What limits the damage: the model has no tool that can change anything, the page
 
 ```bash
 # 1. Put a model into .env (docs/06-setup-and-deployment.md)
-make eval      # asks the model about 180 times, then writes REPORT.md
+make eval      # asks the model about 250 times, then writes REPORT.md
 make gate      # replays the recorded answers, for free
 ```
 

@@ -39,7 +39,7 @@ gate:       ## Replay the recorded answers. Fails when a change made them worse
 eval:       ## Measure everything with the model in .env, then write the report
 	$(UV) python -m evals.run retrieval
 	$(UV) python -m evals.run triage --split dev
-	$(UV) python -m evals.run triage --split test --methods rules-error rules-evidence rules-clear model-error workflow-v2 agent-v2 cascade-v2
+	$(UV) python -m evals.run triage --split test --methods rules-error rules-evidence rules-clear model-error workflow-v2 agent-v2 cascade-v2 cascade_agent-v2
 	$(UV) python -m evals.run ask
 	$(UV) python -m evals.run injection
 	$(UV) python -m evals.run report

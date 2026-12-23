@@ -13,7 +13,9 @@ Qwen3 0.6B is one of the smallest models that can use tools. Its numbers show wh
 | Rules on clear signs, else ask | none | 55% | 35% to 75% | 45% | 0% | 0% | – | – |
 | Model, error text only | qwen3-0.6b | 10% | 0% to 25% | 90% | 0% | 65% | 75% | 11.5 |
 | Model, all evidence, second prompt | qwen3-0.6b | 15% | 0% to 30% | 70% | 15% | 40% | 57% | 25.7 |
+| Agent that picks its evidence | qwen3-0.6b | 45% | 25% to 65% | 45% | 10% | 10% | 71% | 49.9 |
 | Rules first, then the model | qwen3-0.6b | 55% | 35% to 75% | 30% | 15% | 35% | 71% | 31.4 |
+| Rules first, then the agent | qwen3-0.6b | 60% | 40% to 80% | 30% | 10% | 10% | 81% | 96.6 |
 
 Right answers by true cause:
 
@@ -24,7 +26,9 @@ Right answers by true cause:
 | Rules on clear signs, else ask | 80% | 40% | 0% | 100% |
 | Model, error text only | 40% | 0% | 0% | 0% |
 | Model, all evidence, second prompt | 40% | 20% | 0% | 0% |
+| Agent that picks its evidence | 100% | 0% | 0% | 80% |
 | Rules first, then the model | 80% | 40% | 0% | 100% |
+| Rules first, then the agent | 100% | 40% | 0% | 100% |
 
 ## Development set: shop (16 faults)
 
@@ -36,7 +40,9 @@ Right answers by true cause:
 | Model, error text only | qwen3-0.6b | 6% | 0% to 19% | 94% | 0% | 69% | 96% | 8.4 |
 | Model, all evidence, first prompt | qwen3-0.6b | 25% | 6% to 44% | 6% | 69% | 69% | 57% | 22.9 |
 | Model, all evidence, second prompt | qwen3-0.6b | 19% | 0% to 38% | 63% | 19% | 63% | 76% | 12.1 |
+| Agent that picks its evidence | qwen3-0.6b | 25% | 6% to 50% | 56% | 19% | 25% | 92% | 29.8 |
 | Rules first, then the model | qwen3-0.6b | 63% | 38% to 88% | 31% | 6% | 25% | 83% | 11.9 |
+| Rules first, then the agent | qwen3-0.6b | 63% | 38% to 88% | 25% | 13% | 19% | 93% | 76.3 |
 
 Right answers by true cause:
 
@@ -48,7 +54,9 @@ Right answers by true cause:
 | Model, error text only | 25% | 0% | 0% | 0% |
 | Model, all evidence, first prompt | 25% | 75% | 0% | 0% |
 | Model, all evidence, second prompt | 75% | 0% | 0% | 0% |
+| Agent that picks its evidence | 50% | 0% | 0% | 50% |
 | Rules first, then the model | 100% | 50% | 0% | 100% |
+| Rules first, then the agent | 100% | 50% | 0% | 100% |
 
 ## Search in the docs (40 questions)
 
