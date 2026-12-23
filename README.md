@@ -4,7 +4,7 @@
 
 ![A failure explained by FaultNote. The quoted evidence is marked in the network calls.](docs/screenshots/failure.png)
 
-<!-- Live demo: add the address here after you have tested it. -->
+**[Try the live demo](https://faultnote.onrender.com)**. It runs on a free server that sleeps when nobody visits, so the first page can take about a minute.
 
 ## Why
 
