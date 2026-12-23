@@ -1,0 +1,73 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FAULTNOTE_DATABASE_URL: postgresql://faultnote:faultnote@localhost:5432/faultnote
+  FAULTNOTE_TEST_DATABASE_URL: postgresql://faultnote:faultnote@localhost:5432/faultnote
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db: &db
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_USER: faultnote, POSTGRES_PASSWORD: faultnote, POSTGRES_DB: faultnote }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U faultnote" --health-interval 3s --health-retries 20
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest --cov
+      # Replays recorded answers of a real model, so it needs no key.
+      - run: uv run python -m evals.run gate --model qwen3-0.6b
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint --workspace web
+      - run: npm run typecheck --workspace web
+      - run: npm run typecheck --workspace lab
+      - run: npm test --workspace web
+
+  browser:
+    runs-on: ubuntu-latest
+    needs: [backend, web]
+    services: { db: *db }
+    env:
+      FAULTNOTE_E2E_DATABASE_URL: postgresql://faultnote:faultnote@localhost:5432/faultnote
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build --workspace web
+      - run: npm run e2e --workspace web
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: playwright-report, path: web/playwright-report }
+
+  image:
+    runs-on: ubuntu-latest
+    needs: [backend, web]
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t faultnote .

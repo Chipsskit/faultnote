@@ -64,6 +64,18 @@ test('answers a question from the docs, with its source @phone', async ({ page }
   await expect(source).toHaveAttribute('href', /^https:\/\/playwright\.dev\/docs\//)
 })
 
+test('every page survives a reload', async ({ page }) => {
+  await openDemo(page)
+  // The server has routes of its own, and none of them may hide a page.
+  for (const [path, heading] of [
+    ['/docs', 'Ask the Playwright docs'],
+    ['/quality', 'How often is it right?'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+  }
+})
+
 test('refuses a file that is not a run', async ({ page }) => {
   await openDemo(page)
   const file = { name: 'notes.json', mimeType: 'application/json', buffer: Buffer.from('{"hello": 1}') }

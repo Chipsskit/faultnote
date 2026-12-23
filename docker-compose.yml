@@ -1,0 +1,31 @@
+# docker compose up -d db               only the database, for development
+# docker compose --profile app up       everything, on http://localhost:8000
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: faultnote
+      POSTGRES_PASSWORD: faultnote # only reachable from this computer
+      POSTGRES_DB: faultnote
+    ports: ['127.0.0.1:5432:5432']
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./scripts/test-databases.sql:/docker-entrypoint-initdb.d/test-databases.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U faultnote']
+      interval: 3s
+      retries: 20
+
+  app:
+    profiles: [app]
+    build: .
+    command: ['sh', '-c', 'faultnote prepare && exec faultnote serve --host 0.0.0.0']
+    env_file: [{ path: .env, required: false }]
+    environment:
+      FAULTNOTE_DATABASE_URL: postgresql://faultnote:faultnote@db:5432/faultnote
+    ports: ['127.0.0.1:8000:8000']
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  db:

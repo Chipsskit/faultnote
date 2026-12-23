@@ -26,7 +26,8 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_fallback_model: str = ""
     llm_timeout_seconds: float = 60
-    llm_max_output_tokens: int = 1200
+    # Thinking counts as output for many models. With a small limit, they stop before they answer.
+    llm_max_output_tokens: int = 4000
     llm_extra_body: dict[str, Any] = Field(default_factory=dict)
     # US dollars for one million tokens. Unknown prices stay empty instead of being guessed.
     llm_input_price: float | None = None

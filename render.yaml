@@ -1,0 +1,14 @@
+# Render reads this file: New > Blueprint > choose the repository. The database lives at Neon.
+services:
+  - type: web
+    name: faultnote
+    runtime: docker
+    plan: free
+    region: singapore # the closest one to India
+    healthCheckPath: /healthz
+    envVars:
+      - { key: FAULTNOTE_DEMO, value: 'true' }
+      - { key: FAULTNOTE_DATABASE_URL, sync: false } # sync: false means Render asks you for the value
+      - { key: FAULTNOTE_LLM_BASE_URL, sync: false }
+      - { key: FAULTNOTE_LLM_API_KEY, sync: false }
+      - { key: FAULTNOTE_LLM_MODEL, sync: false }
