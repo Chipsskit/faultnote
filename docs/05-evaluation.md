@@ -29,7 +29,7 @@ One fault can break five tests. It counts once, with its biggest failure group. 
 
 **Nine methods**, from trivial to complex. Rules are the baseline: a model that does not beat them is not worth its cost.
 
-**The model.** Qwen3 0.6B, an open model with 0.6 billion parameters, on two CPU cores. It is one of the smallest models that can use tools. It was the only one within reach, since the workspace had no access to a hosted model. **These numbers show that the pipeline works and what the checks do. They do not show what a good model can do.** See [Run it yourself](#run-it-yourself).
+**The model.** Qwen3 0.6B, an open model with 0.6 billion parameters, on two CPU cores. It is one of the smallest models that can use tools. It ran without a key and without cost. **These numbers show that the pipeline works and what the checks do. They do not show what a good model can do.** See [Run it yourself](#run-it-yourself).
 
 ## Results: naming the cause
 

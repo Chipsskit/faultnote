@@ -14,17 +14,16 @@ What was checked, how, and what was not. State of 23 December 2026.
 | Types and style | mypy in strict mode, Ruff, TypeScript in strict mode, oxlint | Clean |
 | Clean copy | A fresh clone was installed, filled, built, started and opened | Works. Docker was replaced by a local Postgres |
 | Secrets | The history was searched for keys and passwords | Nothing found, apart from the local database password and planted fakes in tests |
+| GitHub Actions | Every push to `main` runs the tests and builds the Docker image, which Render then runs | Passes |
+| Live address | The [demo](https://faultnote.onrender.com) was opened and explained a planted failure with Gemini | Right cause, with quotes found in the evidence |
 | AI quality | Five parts of the evaluation with a real model | [Results](05-evaluation.md) |
 
 ## Not checked
 
 | What | Why | How you check it |
 | --- | --- | --- |
-| Quality with a strong model | No key and no access to a hosted model where this was built | Fill in `.env`, then `make eval` |
-| Gemini and Ollama as servers | Same reason. Both document the format this client uses, and the client was run against llama.cpp, which speaks it too | One explanation in the page is enough |
-| Docker image | No Docker where this was built. Its steps were run one by one without it, and the server started | `docker compose --profile app up` |
-| GitHub Actions | Needs the repository on GitHub | The first push runs it |
-| Live address | Needs accounts at Render and Neon | [Steps](06-setup-and-deployment.md#put-it-online) |
+| Quality with a strong model | The scores come from Qwen3 0.6B. The live demo uses Gemini, whose answers have not been measured yet | Fill in `.env`, then `make eval` |
+| Ollama as a server | It documents the format this client uses, and the client was run against llama.cpp and Gemini, which speak it too | One explanation in the page is enough |
 | Safari and Firefox | Only Chromium was available | Open the page in both |
 | Many users at once | No load test was made | Start with `hey` or `k6` on `POST /v1/runs` |
 
