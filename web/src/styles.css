@@ -1,0 +1,248 @@
+/*
+  One loud colour: the yellow of a highlighter pen. It only ever marks evidence, so the eye learns
+  that yellow means "this is what the answer is based on". The name wears it too. Nothing else does.
+*/
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f4f7f7, #0f1c20);
+  --sheet: light-dark(#ffffff, #16272c);
+  --ink: light-dark(#14282e, #e6eef0);
+  --muted: light-dark(#51666d, #9db2b8);
+  --line: light-dark(#cfdadc, #31474d);
+  --link: light-dark(#0a5a78, #7fd0ec);
+  --focus: light-dark(#0a5a78, #7fd0ec);
+  --button: light-dark(#14323a, #d9e8ec);
+  --button-ink: light-dark(#ffffff, #10232a);
+  --marker: #ffdf45;
+  --marker-ink: #14282e;
+
+  --product: light-dark(#d03b3b, #ef7070);
+  --test: light-dark(#2a78d6, #62a3f0);
+  --timing: light-dark(#c98500, #dda22e);
+  --environment: light-dark(#0f8a6a, #35b592);
+
+  --passed: light-dark(#9db4ba, #56717a);
+  --failed: light-dark(#d03b3b, #ef7070);
+  --failed-ink: light-dark(#b02a2a, #ff9d9d);
+  --good: light-dark(#0f8a6a, #35b592);
+  --neutral: light-dark(#a9b9be, #5d747c);
+  --bad: light-dark(#d03b3b, #ef7070);
+
+  --sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.55 var(--sans);
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.85rem;
+}
+h2 {
+  margin: 2.5rem 0 0.6rem;
+  font-size: 1.35rem;
+}
+h3 {
+  font-size: 1.1rem;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.05rem;
+  border: 2px solid var(--button);
+  border-radius: 4px;
+  background: var(--button);
+  color: var(--button-ink);
+  font: 600 1rem/1.3 var(--sans);
+  cursor: pointer;
+}
+button:hover:not(:disabled),
+.button:hover {
+  filter: brightness(1.18);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+button.quiet {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+button.quiet:hover:not(:disabled) {
+  border-color: var(--muted);
+  filter: none;
+}
+input:not([type='radio'], [type='file']),
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+textarea {
+  resize: vertical;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+.problem {
+  color: var(--failed-ink);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--sheet);
+}
+.skip:focus {
+  top: 0.5rem;
+}
+
+.wordmark {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.wordmark mark {
+  background: linear-gradient(transparent 38%, var(--marker) 38% 92%, transparent 92%);
+  color: inherit;
+  margin: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .wordmark mark {
+    background: var(--marker);
+    color: var(--marker-ink);
+  }
+}
+.shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 0.85rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.shell .wordmark {
+  font-size: 1.2rem;
+}
+.shell nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.shell nav a {
+  padding: 0.35rem 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.shell nav a:hover,
+.shell nav a.active {
+  border-bottom-color: var(--ink);
+}
+.shell-end {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+.page {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 5rem;
+}
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.page-head p {
+  margin: 0;
+}
+.crumbs {
+  margin-bottom: 1rem;
+}
+.status {
+  padding: 1.5rem 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (max-width: 40rem) {
+  .shell-end {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,18 @@
+.steps {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+}
+.step-text {
+  white-space: pre-line;
+}
+.step-numbers,
+.step-error {
+  display: block;
+  color: var(--muted);
+}
+.step-error {
+  color: var(--failed-ink);
+}

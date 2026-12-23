@@ -1,0 +1,40 @@
+.evidence {
+  display: grid;
+  gap: 1.75rem;
+  min-width: 0;
+}
+.sheet {
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+.sheet h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.log,
+.prose {
+  padding: 0.85rem 1rem;
+  background: var(--sheet);
+  border-left: 3px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.log {
+  max-height: 24rem;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+mark {
+  background: var(--marker);
+  color: var(--marker-ink);
+  padding: 0.12em 0.18em;
+  margin: 0 -0.18em;
+  box-decoration-break: clone;
+  scroll-margin: 6rem;
+}
+mark:target {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}

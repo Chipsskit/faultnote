@@ -1,0 +1,43 @@
+.lead {
+  color: var(--muted);
+}
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 0.75rem;
+  max-width: 44rem;
+  margin: 1.5rem 0;
+}
+.ask label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+.examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+.reply {
+  max-width: 44rem;
+}
+.reply-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1.08rem;
+}
+.sources {
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.sources p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+.sources li:target {
+  outline: 3px solid var(--marker);
+  outline-offset: 4px;
+}

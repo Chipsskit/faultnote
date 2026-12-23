@@ -1,0 +1,32 @@
+.connect {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 14vh 1.25rem 3rem;
+}
+.connect .wordmark {
+  font-size: 1.15rem;
+  margin: 0 0 2rem;
+}
+.connect h1 {
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.demo {
+  margin: 2rem 0 2.5rem;
+}
+.demo p {
+  margin-top: 0.5rem;
+}
+.connect label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+.key-row {
+  display: flex;
+  gap: 0.75rem;
+}
+.key-row input {
+  flex: 1;
+  min-width: 0;
+}

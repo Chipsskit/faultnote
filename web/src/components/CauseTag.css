@@ -1,0 +1,25 @@
+.cause-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cause-mark {
+  flex: none;
+}
+.cause-product_bug {
+  fill: var(--product);
+}
+.cause-test_bug {
+  fill: var(--test);
+}
+.cause-timing {
+  fill: var(--timing);
+}
+.cause-environment {
+  fill: var(--environment);
+}
+.cause-needs_human {
+  fill: var(--muted);
+}
