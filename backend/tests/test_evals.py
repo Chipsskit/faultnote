@@ -6,7 +6,7 @@ import pytest
 
 from conftest import ScriptedModel
 from evals.recorder import NotRecordedError, RecordedModel
-from evals.report import as_markdown, build_report
+from evals.report import END, START, as_markdown, build_report, put_between_marks, short_table
 from evals.scoring import Answer, bootstrap, mean_reciprocal_rank, recall_at, score
 
 
@@ -52,3 +52,22 @@ async def test_a_recording_answers_without_the_model(tmp_path: Path) -> None:
 
 def test_the_report_can_be_written_from_nothing() -> None:
     assert "Evaluation results" in as_markdown(build_report([], None, None, None))
+
+
+def test_the_report_warns_about_a_tiny_model() -> None:
+    answers = [Answer("a", "timing", "timing", "timing")]
+    row = {"split": "dev", "method": "workflow-v2", "label": "Model", "model": "qwen3-0.6b", **score(answers)}
+    report = build_report([row], None, None, None)
+    assert "one of the smallest models" in report["model_notes"][0]
+    assert "one of the smallest models" in as_markdown(report)
+
+
+def test_the_readme_gets_the_new_table_and_keeps_its_text() -> None:
+    row = {"split": "test", "label": "Rules", "model": None, **score([Answer("a", "timing", "timing", "timing")])}
+    table = short_table(build_report([row], None, None, None))
+    assert "| Rules | 100% | 0% | 0% |" in table
+    text = put_between_marks(f"Before {START} old {END} after", table)
+    assert text.startswith("Before ")
+    assert text.endswith(" after")
+    assert "old" not in text
+    assert put_between_marks(text, table) == text

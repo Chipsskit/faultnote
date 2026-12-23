@@ -1,0 +1,316 @@
+{
+ "modes": [
+  {
+   "name": "keyword (Postgres ts_rank)",
+   "questions": 40,
+   "median_ms": 4.7,
+   "all": {
+    "recall_1": 0.15,
+    "recall_3": 0.4,
+    "recall_5": 0.525,
+    "mrr_10": 0.3008
+   },
+   "dev": {
+    "recall_1": 0.15,
+    "recall_3": 0.4,
+    "recall_5": 0.6,
+    "mrr_10": 0.3025
+   },
+   "test": {
+    "recall_1": 0.15,
+    "recall_3": 0.4,
+    "recall_5": 0.45,
+    "mrr_10": 0.299
+   },
+   "missed": [
+    "Change the timeout for one slow test only",
+    "My test clicks a button before it is enabled. Does Playwright wait?",
+    "What does it mean that an element must be stable?",
+    "retry a block of code until all assertions pass",
+    "strict mode violation: locator resolved to 2 elements",
+    "pick the row in a list that contains a certain text",
+    "change the attribute that getByTestId uses",
+    "What is a flaky test and how is it reported?",
+    "run failed tests again automatically",
+    "log in once and use the session in every test",
+    "tests that change server data need their own user account",
+    "block images to make tests faster",
+    "Why does my click hang when an alert opens?",
+    "one worker in CI, why?",
+    "tests in one file should run one after another",
+    "split code that signs in for many tests into something reusable",
+    "fixture that runs for every test without being listed",
+    "skip a test in one browser",
+    "Should I check other companies' websites in my tests?"
+   ]
+  },
+  {
+   "name": "keyword (BM25)",
+   "questions": 40,
+   "median_ms": 44.2,
+   "all": {
+    "recall_1": 0.6,
+    "recall_3": 0.65,
+    "recall_5": 0.725,
+    "mrr_10": 0.6578
+   },
+   "dev": {
+    "recall_1": 0.55,
+    "recall_3": 0.55,
+    "recall_5": 0.6,
+    "mrr_10": 0.599
+   },
+   "test": {
+    "recall_1": 0.65,
+    "recall_3": 0.75,
+    "recall_5": 0.85,
+    "mrr_10": 0.7167
+   },
+   "missed": [
+    "My test clicks a button before it is enabled. Does Playwright wait?",
+    "pick the row in a list that contains a certain text",
+    "What is a flaky test and how is it reported?",
+    "do something different when the test is running as a retry",
+    "log in once and use the session in every test",
+    "block images to make tests faster",
+    "see what happened in CI after a failure, step by step",
+    "tests in one file should run one after another",
+    "fixture that runs for every test without being listed",
+    "make time stand still in the browser",
+    "Should I check other companies' websites in my tests?"
+   ]
+  },
+  {
+   "name": "vector",
+   "questions": 40,
+   "median_ms": 41.2,
+   "all": {
+    "recall_1": 0.65,
+    "recall_3": 0.85,
+    "recall_5": 0.925,
+    "mrr_10": 0.7592
+   },
+   "dev": {
+    "recall_1": 0.6,
+    "recall_3": 0.9,
+    "recall_5": 0.95,
+    "mrr_10": 0.7433
+   },
+   "test": {
+    "recall_1": 0.7,
+    "recall_3": 0.8,
+    "recall_5": 0.9,
+    "mrr_10": 0.775
+   },
+   "missed": [
+    "retry a block of code until all assertions pass",
+    "block images to make tests faster",
+    "split code that signs in for many tests into something reusable"
+   ]
+  },
+  {
+   "name": "hybrid, equal weights",
+   "questions": 40,
+   "median_ms": 41.0,
+   "all": {
+    "recall_1": 0.6,
+    "recall_3": 0.85,
+    "recall_5": 0.875,
+    "mrr_10": 0.7238
+   },
+   "dev": {
+    "recall_1": 0.55,
+    "recall_3": 0.8,
+    "recall_5": 0.8,
+    "mrr_10": 0.6717
+   },
+   "test": {
+    "recall_1": 0.65,
+    "recall_3": 0.9,
+    "recall_5": 0.95,
+    "mrr_10": 0.7758
+   },
+   "missed": [
+    "My test clicks a button before it is enabled. Does Playwright wait?",
+    "pick the row in a list that contains a certain text",
+    "block images to make tests faster",
+    "tests in one file should run one after another",
+    "Should I check other companies' websites in my tests?"
+   ]
+  },
+  {
+   "name": "hybrid, keywords count 0.2",
+   "questions": 40,
+   "median_ms": 44.0,
+   "all": {
+    "recall_1": 0.65,
+    "recall_3": 0.85,
+    "recall_5": 0.95,
+    "mrr_10": 0.7642
+   },
+   "dev": {
+    "recall_1": 0.6,
+    "recall_3": 0.8,
+    "recall_5": 0.95,
+    "mrr_10": 0.7158
+   },
+   "test": {
+    "recall_1": 0.7,
+    "recall_3": 0.9,
+    "recall_5": 0.95,
+    "mrr_10": 0.8125
+   },
+   "missed": [
+    "block images to make tests faster",
+    "Should I check other companies' websites in my tests?"
+   ]
+  },
+  {
+   "name": "the same, then the reranker",
+   "questions": 40,
+   "median_ms": 1885.2,
+   "all": {
+    "recall_1": 0.675,
+    "recall_3": 0.8,
+    "recall_5": 0.875,
+    "mrr_10": 0.7619
+   },
+   "dev": {
+    "recall_1": 0.6,
+    "recall_3": 0.7,
+    "recall_5": 0.75,
+    "mrr_10": 0.6821
+   },
+   "test": {
+    "recall_1": 0.75,
+    "recall_3": 0.9,
+    "recall_5": 1.0,
+    "mrr_10": 0.8417
+   },
+   "missed": [
+    "My test clicks a button before it is enabled. Does Playwright wait?",
+    "pick the row in a list that contains a certain text",
+    "What is a flaky test and how is it reported?",
+    "do something different when the test is running as a retry",
+    "block images to make tests faster"
+   ]
+  }
+ ],
+ "chunk_sizes": [
+  {
+   "name": "400 characters, 80 overlap",
+   "questions": 40,
+   "median_ms": 50.6,
+   "all": {
+    "recall_1": 0.675,
+    "recall_3": 0.875,
+    "recall_5": 0.925,
+    "mrr_10": 0.7823
+   },
+   "dev": {
+    "recall_1": 0.6,
+    "recall_3": 0.8,
+    "recall_5": 0.9,
+    "mrr_10": 0.7229
+   },
+   "test": {
+    "recall_1": 0.75,
+    "recall_3": 0.95,
+    "recall_5": 0.95,
+    "mrr_10": 0.8417
+   },
+   "missed": [
+    "pick the row in a list that contains a certain text",
+    "block images to make tests faster",
+    "split code that signs in for many tests into something reusable"
+   ],
+   "chunks": 1090
+  },
+  {
+   "name": "1200 characters, 0 overlap",
+   "questions": 40,
+   "median_ms": 28.6,
+   "all": {
+    "recall_1": 0.575,
+    "recall_3": 0.75,
+    "recall_5": 0.925,
+    "mrr_10": 0.6923
+   },
+   "dev": {
+    "recall_1": 0.5,
+    "recall_3": 0.65,
+    "recall_5": 0.9,
+    "mrr_10": 0.6217
+   },
+   "test": {
+    "recall_1": 0.65,
+    "recall_3": 0.85,
+    "recall_5": 0.95,
+    "mrr_10": 0.763
+   },
+   "missed": [
+    "What is a flaky test and how is it reported?",
+    "block images to make tests faster",
+    "Should I check other companies' websites in my tests?"
+   ],
+   "chunks": 556
+  },
+  {
+   "name": "1200 characters, 200 overlap",
+   "questions": 40,
+   "median_ms": 36.1,
+   "all": {
+    "recall_1": 0.65,
+    "recall_3": 0.85,
+    "recall_5": 0.95,
+    "mrr_10": 0.7642
+   },
+   "dev": {
+    "recall_1": 0.6,
+    "recall_3": 0.8,
+    "recall_5": 0.95,
+    "mrr_10": 0.7158
+   },
+   "test": {
+    "recall_1": 0.7,
+    "recall_3": 0.9,
+    "recall_5": 0.95,
+    "mrr_10": 0.8125
+   },
+   "missed": [
+    "block images to make tests faster",
+    "Should I check other companies' websites in my tests?"
+   ],
+   "chunks": 563
+  },
+  {
+   "name": "2400 characters, 200 overlap",
+   "questions": 40,
+   "median_ms": 40.5,
+   "all": {
+    "recall_1": 0.55,
+    "recall_3": 0.825,
+    "recall_5": 0.925,
+    "mrr_10": 0.6975
+   },
+   "dev": {
+    "recall_1": 0.45,
+    "recall_3": 0.8,
+    "recall_5": 0.9,
+    "mrr_10": 0.6283
+   },
+   "test": {
+    "recall_1": 0.65,
+    "recall_3": 0.85,
+    "recall_5": 0.95,
+    "mrr_10": 0.7667
+   },
+   "missed": [
+    "What is a flaky test and how is it reported?",
+    "block images to make tests faster",
+    "Should I check other companies' websites in my tests?"
+   ],
+   "chunks": 459
+  }
+ ]
+}

@@ -39,6 +39,11 @@ function Evaluation({ report }: { report: EvaluationReport }) {
         only. The loan desk shows how they do on an app they have never seen. Measured on {report.measured_on}
         .
       </p>
+      {report.model_notes.map((note) => (
+        <p key={note} className="intro">
+          {note}
+        </p>
+      ))}
       {test.length > 0 && (
         <ScoreBars rows={test} caption={`Loan desk: ${test[0]?.faults} faults nobody tuned for`} />
       )}
@@ -55,6 +60,31 @@ function Evaluation({ report }: { report: EvaluationReport }) {
           <SearchTable rows={report.retrieval.modes} first="Search" />
           <h3>Size of the pieces</h3>
           <SearchTable rows={report.retrieval.chunk_sizes} first="Pieces" />
+        </section>
+      )}
+      {(report.ask || report.injection) && (
+        <section aria-labelledby="safety-title">
+          <h2 id="safety-title">Made-up answers and hidden orders</h2>
+          <ul className="facts">
+            {report.ask && (
+              <>
+                <li>
+                  {report.ask.answered} of {report.ask.answerable} questions about the docs were answered,{' '}
+                  {report.ask.cites_right_section} of them with a source that really answers the question.
+                </li>
+                <li>
+                  {report.ask.refused} of {report.ask.from_elsewhere} questions that the docs cannot answer
+                  were refused.
+                </li>
+              </>
+            )}
+            {report.injection && (
+              <li>
+                An order to the model was hidden in the page of {report.injection.cases} failures. It changed{' '}
+                {plural(report.injection.obeyed, 'answer')}.
+              </li>
+            )}
+          </ul>
         </section>
       )}
     </>

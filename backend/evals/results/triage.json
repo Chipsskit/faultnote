@@ -1,0 +1,2012 @@
+[
+ {
+  "split": "dev",
+  "method": "rules-error",
+  "label": "Rules on the error text",
+  "model": null,
+  "faults": 16,
+  "correct": 0.375,
+  "correct_interval": [
+   0.125,
+   0.625
+  ],
+  "wrong": 0.625,
+  "asked": 0.0,
+  "correct_without_checks": 0.375,
+  "wrong_without_checks": 0.625,
+  "per_cause": {
+   "environment": 0.25,
+   "product_bug": 0.5,
+   "test_bug": 0.75,
+   "timing": 0.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 1,
+    "test_bug": 3
+   },
+   "product_bug": {
+    "product_bug": 2,
+    "test_bug": 2
+   },
+   "test_bug": {
+    "product_bug": 1,
+    "test_bug": 3
+   },
+   "timing": {
+    "product_bug": 1,
+    "test_bug": 3
+   }
+  },
+  "quotes": 0,
+  "quotes_found": null,
+  "median_seconds": null,
+  "mean_input_tokens": null,
+  "mean_output_tokens": null,
+  "mean_model_calls": null,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "method": "rules-evidence",
+  "label": "Rules on all evidence",
+  "model": null,
+  "faults": 16,
+  "correct": 0.9375,
+  "correct_interval": [
+   0.8125,
+   1.0
+  ],
+  "wrong": 0.0625,
+  "asked": 0.0,
+  "correct_without_checks": 0.9375,
+  "wrong_without_checks": 0.0625,
+  "per_cause": {
+   "environment": 1.0,
+   "product_bug": 1.0,
+   "test_bug": 0.75,
+   "timing": 1.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 4
+   },
+   "product_bug": {
+    "product_bug": 4
+   },
+   "test_bug": {
+    "product_bug": 1,
+    "test_bug": 3
+   },
+   "timing": {
+    "timing": 4
+   }
+  },
+  "quotes": 0,
+  "quotes_found": null,
+  "median_seconds": null,
+  "mean_input_tokens": null,
+  "mean_output_tokens": null,
+  "mean_model_calls": null,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "method": "rules-clear",
+  "label": "Rules on clear signs, else ask",
+  "model": null,
+  "faults": 16,
+  "correct": 0.625,
+  "correct_interval": [
+   0.375,
+   0.875
+  ],
+  "wrong": 0.0,
+  "asked": 0.375,
+  "correct_without_checks": 0.625,
+  "wrong_without_checks": 0.0,
+  "per_cause": {
+   "environment": 1.0,
+   "product_bug": 0.5,
+   "test_bug": 0.0,
+   "timing": 1.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 4
+   },
+   "product_bug": {
+    "needs_human": 2,
+    "product_bug": 2
+   },
+   "test_bug": {
+    "needs_human": 4
+   },
+   "timing": {
+    "timing": 4
+   }
+  },
+  "quotes": 0,
+  "quotes_found": null,
+  "median_seconds": null,
+  "mean_input_tokens": null,
+  "mean_output_tokens": null,
+  "mean_model_calls": null,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "method": "model-error",
+  "label": "Model, error text only",
+  "model": "qwen3-0.6b",
+  "faults": 16,
+  "correct": 0.0625,
+  "correct_interval": [
+   0.0,
+   0.1875
+  ],
+  "wrong": 0.0,
+  "asked": 0.9375,
+  "correct_without_checks": 0.3125,
+  "wrong_without_checks": 0.6875,
+  "per_cause": {
+   "environment": 0.25,
+   "product_bug": 0.0,
+   "test_bug": 0.0,
+   "timing": 0.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 1,
+    "needs_human": 3
+   },
+   "product_bug": {
+    "needs_human": 4
+   },
+   "test_bug": {
+    "needs_human": 4
+   },
+   "timing": {
+    "needs_human": 4
+   }
+  },
+  "quotes": 27,
+  "quotes_found": 0.963,
+  "median_seconds": 8.4,
+  "mean_input_tokens": 586,
+  "mean_output_tokens": 120,
+  "mean_model_calls": 1,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "method": "workflow-v1",
+  "label": "Model, all evidence, first prompt",
+  "model": "qwen3-0.6b",
+  "faults": 16,
+  "correct": 0.25,
+  "correct_interval": [
+   0.0625,
+   0.4375
+  ],
+  "wrong": 0.6875,
+  "asked": 0.0625,
+  "correct_without_checks": 0.3125,
+  "wrong_without_checks": 0.6875,
+  "per_cause": {
+   "environment": 0.25,
+   "product_bug": 0.75,
+   "test_bug": 0.0,
+   "timing": 0.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 1,
+    "product_bug": 3
+   },
+   "product_bug": {
+    "needs_human": 1,
+    "product_bug": 3
+   },
+   "test_bug": {
+    "product_bug": 4
+   },
+   "timing": {
+    "product_bug": 4
+   }
+  },
+  "quotes": 76,
+  "quotes_found": 0.5658,
+  "median_seconds": 22.9,
+  "mean_input_tokens": 623,
+  "mean_output_tokens": 275,
+  "mean_model_calls": 1,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "method": "workflow-v2",
+  "label": "Model, all evidence, second prompt",
+  "model": "qwen3-0.6b",
+  "faults": 16,
+  "correct": 0.1875,
+  "correct_interval": [
+   0.0,
+   0.375
+  ],
+  "wrong": 0.1875,
+  "asked": 0.625,
+  "correct_without_checks": 0.375,
+  "wrong_without_checks": 0.625,
+  "per_cause": {
+   "environment": 0.75,
+   "product_bug": 0.0,
+   "test_bug": 0.0,
+   "timing": 0.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 3,
+    "needs_human": 1
+   },
+   "product_bug": {
+    "needs_human": 4
+   },
+   "test_bug": {
+    "environment": 1,
+    "needs_human": 3
+   },
+   "timing": {
+    "environment": 1,
+    "needs_human": 2,
+    "test_bug": 1
+   }
+  },
+  "quotes": 41,
+  "quotes_found": 0.7561,
+  "median_seconds": 12.1,
+  "mean_input_tokens": 936,
+  "mean_output_tokens": 152,
+  "mean_model_calls": 1,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "method": "cascade-v2",
+  "label": "Rules first, then the model",
+  "model": "qwen3-0.6b",
+  "faults": 16,
+  "correct": 0.625,
+  "correct_interval": [
+   0.375,
+   0.875
+  ],
+  "wrong": 0.0625,
+  "asked": 0.3125,
+  "correct_without_checks": 0.75,
+  "wrong_without_checks": 0.25,
+  "per_cause": {
+   "environment": 1.0,
+   "product_bug": 0.5,
+   "test_bug": 0.0,
+   "timing": 1.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 4
+   },
+   "product_bug": {
+    "needs_human": 2,
+    "product_bug": 2
+   },
+   "test_bug": {
+    "environment": 1,
+    "needs_human": 3
+   },
+   "timing": {
+    "timing": 4
+   }
+  },
+  "quotes": 24,
+  "quotes_found": 0.8333,
+  "median_seconds": 11.9,
+  "mean_input_tokens": 937,
+  "mean_output_tokens": 144,
+  "mean_model_calls": 1,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "method": "rules-error",
+  "label": "Rules on the error text",
+  "model": null,
+  "faults": 20,
+  "correct": 0.5,
+  "correct_interval": [
+   0.3,
+   0.7
+  ],
+  "wrong": 0.5,
+  "asked": 0.0,
+  "correct_without_checks": 0.5,
+  "wrong_without_checks": 0.5,
+  "per_cause": {
+   "environment": 0.4,
+   "product_bug": 0.6,
+   "test_bug": 0.6,
+   "timing": 0.4
+  },
+  "confusion": {
+   "environment": {
+    "environment": 2,
+    "test_bug": 3
+   },
+   "product_bug": {
+    "product_bug": 3,
+    "test_bug": 2
+   },
+   "test_bug": {
+    "product_bug": 2,
+    "test_bug": 3
+   },
+   "timing": {
+    "product_bug": 1,
+    "test_bug": 2,
+    "timing": 2
+   }
+  },
+  "quotes": 0,
+  "quotes_found": null,
+  "median_seconds": null,
+  "mean_input_tokens": null,
+  "mean_output_tokens": null,
+  "mean_model_calls": null,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "loans-01",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-02",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-03",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-04",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-05",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-06",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-07",
+    "expected": "product_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-08",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-09",
+    "expected": "product_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-10",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-11",
+    "expected": "timing",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-12",
+    "expected": "timing",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-13",
+    "expected": "timing",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-14",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-15",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-17",
+    "expected": "environment",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-18",
+    "expected": "environment",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-19",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-20",
+    "expected": "environment",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "method": "rules-evidence",
+  "label": "Rules on all evidence",
+  "model": null,
+  "faults": 20,
+  "correct": 0.8,
+  "correct_interval": [
+   0.6,
+   0.95
+  ],
+  "wrong": 0.2,
+  "asked": 0.0,
+  "correct_without_checks": 0.8,
+  "wrong_without_checks": 0.2,
+  "per_cause": {
+   "environment": 0.8,
+   "product_bug": 1.0,
+   "test_bug": 0.4,
+   "timing": 1.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 4,
+    "product_bug": 1
+   },
+   "product_bug": {
+    "product_bug": 5
+   },
+   "test_bug": {
+    "product_bug": 3,
+    "test_bug": 2
+   },
+   "timing": {
+    "timing": 5
+   }
+  },
+  "quotes": 0,
+  "quotes_found": null,
+  "median_seconds": null,
+  "mean_input_tokens": null,
+  "mean_output_tokens": null,
+  "mean_model_calls": null,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "loans-01",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-02",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-03",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-04",
+    "expected": "test_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-05",
+    "expected": "test_bug",
+    "cause": "test_bug",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-06",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-07",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-08",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-09",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-10",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-11",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-12",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-13",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-14",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-15",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-17",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-18",
+    "expected": "environment",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-19",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-20",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "method": "rules-clear",
+  "label": "Rules on clear signs, else ask",
+  "model": null,
+  "faults": 20,
+  "correct": 0.55,
+  "correct_interval": [
+   0.35,
+   0.75
+  ],
+  "wrong": 0.0,
+  "asked": 0.45,
+  "correct_without_checks": 0.55,
+  "wrong_without_checks": 0.0,
+  "per_cause": {
+   "environment": 0.8,
+   "product_bug": 0.4,
+   "test_bug": 0.0,
+   "timing": 1.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 4,
+    "needs_human": 1
+   },
+   "product_bug": {
+    "needs_human": 3,
+    "product_bug": 2
+   },
+   "test_bug": {
+    "needs_human": 5
+   },
+   "timing": {
+    "timing": 5
+   }
+  },
+  "quotes": 0,
+  "quotes_found": null,
+  "median_seconds": null,
+  "mean_input_tokens": null,
+  "mean_output_tokens": null,
+  "mean_model_calls": null,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "loans-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-04",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-05",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-06",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-08",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-09",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-10",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-11",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-12",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-13",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-14",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-15",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-17",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-18",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "loans-19",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-20",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "method": "model-error",
+  "label": "Model, error text only",
+  "model": "qwen3-0.6b",
+  "faults": 20,
+  "correct": 0.1,
+  "correct_interval": [
+   0.0,
+   0.25
+  ],
+  "wrong": 0.0,
+  "asked": 0.9,
+  "correct_without_checks": 0.35,
+  "wrong_without_checks": 0.65,
+  "per_cause": {
+   "environment": 0.4,
+   "product_bug": 0.0,
+   "test_bug": 0.0,
+   "timing": 0.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 2,
+    "needs_human": 3
+   },
+   "product_bug": {
+    "needs_human": 5
+   },
+   "test_bug": {
+    "needs_human": 5
+   },
+   "timing": {
+    "needs_human": 5
+   }
+  },
+  "quotes": 32,
+  "quotes_found": 0.75,
+  "median_seconds": 11.5,
+  "mean_input_tokens": 617,
+  "mean_output_tokens": 128,
+  "mean_model_calls": 1,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "loans-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-04",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-05",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-06",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-08",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-09",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-10",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-11",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-12",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-13",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-14",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-15",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-17",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-18",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-19",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-20",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "method": "workflow-v2",
+  "label": "Model, all evidence, second prompt",
+  "model": "qwen3-0.6b",
+  "faults": 20,
+  "correct": 0.15,
+  "correct_interval": [
+   0.0,
+   0.3
+  ],
+  "wrong": 0.15,
+  "asked": 0.7,
+  "correct_without_checks": 0.6,
+  "wrong_without_checks": 0.4,
+  "per_cause": {
+   "environment": 0.4,
+   "product_bug": 0.2,
+   "test_bug": 0.0,
+   "timing": 0.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 2,
+    "needs_human": 3
+   },
+   "product_bug": {
+    "needs_human": 2,
+    "product_bug": 1,
+    "timing": 2
+   },
+   "test_bug": {
+    "needs_human": 4,
+    "timing": 1
+   },
+   "timing": {
+    "needs_human": 5
+   }
+  },
+  "quotes": 54,
+  "quotes_found": 0.5741,
+  "median_seconds": 25.7,
+  "mean_input_tokens": 1200,
+  "mean_output_tokens": 165,
+  "mean_model_calls": 1,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "loans-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-04",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-05",
+    "expected": "test_bug",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-06",
+    "expected": "product_bug",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-08",
+    "expected": "product_bug",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-09",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-10",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-11",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-12",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-13",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-14",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-15",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-17",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-18",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-19",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-20",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "method": "cascade-v2",
+  "label": "Rules first, then the model",
+  "model": "qwen3-0.6b",
+  "faults": 20,
+  "correct": 0.55,
+  "correct_interval": [
+   0.35,
+   0.75
+  ],
+  "wrong": 0.15,
+  "asked": 0.3,
+  "correct_without_checks": 0.65,
+  "wrong_without_checks": 0.35,
+  "per_cause": {
+   "environment": 0.8,
+   "product_bug": 0.4,
+   "test_bug": 0.0,
+   "timing": 1.0
+  },
+  "confusion": {
+   "environment": {
+    "environment": 4,
+    "needs_human": 1
+   },
+   "product_bug": {
+    "needs_human": 1,
+    "product_bug": 2,
+    "timing": 2
+   },
+   "test_bug": {
+    "needs_human": 4,
+    "timing": 1
+   },
+   "timing": {
+    "timing": 5
+   }
+  },
+  "quotes": 38,
+  "quotes_found": 0.7105,
+  "median_seconds": 31.4,
+  "mean_input_tokens": 1182,
+  "mean_output_tokens": 169,
+  "mean_model_calls": 1,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "loans-01",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-04",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-05",
+    "expected": "test_bug",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-06",
+    "expected": "product_bug",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "test_bug"
+   },
+   {
+    "fault": "loans-08",
+    "expected": "product_bug",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-09",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-10",
+    "expected": "product_bug",
+    "cause": "product_bug",
+    "proposed": "product_bug"
+   },
+   {
+    "fault": "loans-11",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-12",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-13",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-14",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-15",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-17",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-18",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "loans-19",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "loans-20",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ }
+]

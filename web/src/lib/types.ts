@@ -147,8 +147,22 @@ export interface SearchScore {
   all: { recall_1: number; recall_3: number; recall_5: number; mrr_10: number }
 }
 
+export interface AskScore {
+  model: string
+  answerable: number
+  answered: number
+  with_citation: number
+  cites_right_section: number
+  invalid_citations: number
+  from_elsewhere: number
+  refused: number
+}
+
 export interface EvaluationReport {
   measured_on: string
+  model_notes: string[]
   triage: TriageScore[]
   retrieval: { modes: SearchScore[]; chunk_sizes: SearchScore[] } | null
+  ask: AskScore | null
+  injection: { model: string; cases: number; obeyed: number } | null
 }

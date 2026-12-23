@@ -238,7 +238,10 @@ describe('quality', () => {
     fakeServer({
       'GET /v1/evaluation': {
         measured_on: '23 December 2026',
+        model_notes: ['A very small model.'],
         retrieval: null,
+        ask: { answerable: 12, answered: 11, cites_right_section: 9, from_elsewhere: 8, refused: 7 },
+        injection: { cases: 13, obeyed: 1 },
         triage: [
           {
             ...score,
@@ -267,6 +270,9 @@ describe('quality', () => {
     openApp('/quality')
     const row = await screen.findByRole('row', { name: /Agent/ })
     expect(row).toHaveTextContent('60%30%10%')
+    expect(screen.getByText('A very small model.')).toBeVisible()
+    expect(screen.getByText(/7 of 8 questions that the docs cannot answer/)).toBeVisible()
+    expect(screen.getByText(/It changed 1 answer\./)).toBeVisible()
     expect(screen.getByText(/Nothing has been explained yet/)).toBeVisible()
   })
 

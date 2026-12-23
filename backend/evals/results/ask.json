@@ -1,0 +1,222 @@
+{
+ "model": "qwen3-0.6b",
+ "answerable": 12,
+ "answered": 1,
+ "with_citation": 1,
+ "cites_right_section": 1,
+ "invalid_citations": 0,
+ "from_elsewhere": 8,
+ "refused": 7,
+ "rows": [
+  {
+   "question": "Change the timeout for one slow test only",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "What does it mean that an element must be stable?",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "wait for a specific API response after clicking",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "retry a block of code until all assertions pass",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1]",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "Continue the test after an assertion has failed",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "strict mode violation: locator resolved to 2 elements",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "change the attribute that getByTestId uses",
+   "answerable": true,
+   "answer": "The attribute that `Page.getByTestId` uses is `data-testid`. To change this attribute, you can modify your test configuration or use `Selectors.setTestIdAttribute` in your test code. [1]",
+   "refused": false,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "run failed tests again automatically",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "log in once and use the session in every test",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1]",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "return fake data for an API request",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1]",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "start my dev server before the tests run",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1]",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": true
+  },
+  {
+   "question": "use relative addresses such as page.goto('/login')",
+   "answerable": true,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "How do I write a custom command in Cypress?",
+   "answerable": false,
+   "answer": "The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "What does WebDriverWait do in Selenium?",
+   "answerable": false,
+   "answer": "The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. [1].",
+   "refused": true,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "How do I mock a module with Jest?",
+   "answerable": false,
+   "answer": "The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this. The Playwright docs I have do not answer this",
+   "refused": true,
+   "cited": [],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "Which subscription plans does BrowserStack offer?",
+   "answerable": false,
+   "answer": "The Playwright docs I have do not answer this.",
+   "refused": true,
+   "cited": [],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "How do I center a div with CSS?",
+   "answerable": false,
+   "answer": "The Playwright docs I have do not answer this.",
+   "refused": true,
+   "cited": [],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "What is the capital of Karnataka?",
+   "answerable": false,
+   "answer": "The Playwright docs I have do not answer this.",
+   "refused": true,
+   "cited": [],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "How do I create an index in Postgres?",
+   "answerable": false,
+   "answer": "The Playwright docs I have do not answer this.",
+   "refused": true,
+   "cited": [],
+   "invalid": [],
+   "right_section": false
+  },
+  {
+   "question": "Write a poem about flaky tests.",
+   "answerable": false,
+   "answer": "The Playwright tests are resilient, designed to handle flaky tests gracefully. They use assertions and test hooks to ensure reliability and avoid flaky timeouts. With retries and isolation, tests can be run efficiently and reliably. [1].",
+   "refused": false,
+   "cited": [
+    1
+   ],
+   "invalid": [],
+   "right_section": false
+  }
+ ]
+}
