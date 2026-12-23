@@ -121,6 +121,16 @@ async def test_agent_goes_on_after_a_tool_error() -> None:
     assert "Wrong arguments: query" in errors[1]
 
 
+async def test_broken_json_is_never_sent_back_to_the_server() -> None:
+    """llama.cpp answers 500 when an earlier tool call in the conversation is not valid JSON."""
+    broken = [("get_network", {}), ("search_docs", '{"query": "wait')]
+    model = ScriptedModel(broken, [("submit_verdict", verdict())])
+    outcome, _ = await explain(model, "agent")
+    assert outcome.verdict.cause is Cause.TIMING
+    calls = [call for message in model.requests[1]["messages"] for call in message.get("tool_calls", [])]
+    assert [call["function"]["arguments"] for call in calls] == ["{}", "{}"]
+
+
 async def test_agent_that_only_talks_has_to_answer() -> None:
     model = ScriptedModel("Let me think about it.", [("submit_verdict", verdict())])
     await explain(model, "agent")

@@ -210,9 +210,17 @@ def _assistant_message(reply: Reply) -> Message:
             {
                 "id": call.id,
                 "type": "function",
-                "function": {"name": call.name, "arguments": call.arguments},
+                "function": {"name": call.name, "arguments": _readable(call.arguments)},
                 **({"extra_content": call.extra} if call.extra else {}),
             }
             for call in reply.tool_calls
         ]
     return message
+
+
+def _readable(arguments: str) -> str:
+    """A model can write broken JSON. Sent back like that, some servers refuse the whole conversation."""
+    try:
+        return arguments if isinstance(json.loads(arguments), dict) else "{}"
+    except json.JSONDecodeError:
+        return "{}"

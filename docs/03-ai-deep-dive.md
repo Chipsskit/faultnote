@@ -15,7 +15,8 @@ How each AI part works, why it is built this way, and what else was considered. 
 11. [Memory](#memory)
 12. [Answers with sources](#answers-with-sources)
 13. [The model client](#the-model-client)
-14. [Cost and speed](#cost-and-speed)
+14. [Choosing a model](#choosing-a-model)
+15. [Cost and speed](#cost-and-speed)
 
 ## Why the error text is not enough
 
@@ -126,11 +127,12 @@ repeat at most 6 times:
 
 **Tools.** Eight tools that only read, plus `submit_verdict`. Seven take no arguments. None takes a project or a test id: our code knows both, so an order hidden in a log cannot make a tool read another team's data.
 
-**Three lessons from running it with a real model**, each with its own test:
+**Four lessons from running it with a real model**, each with its own test:
 
 - It asked for evidence **and** answered in the same turn, so it had not read anything. Such an answer is now refused: read first.
 - It stopped using tools and talked instead, up to the last step. Now, after one turn without a tool, only `submit_verdict` is offered, and it must be called.
 - It called tools that do not exist. The error text lists the real ones, and the model goes on.
+- It wrote broken JSON into a tool call. The loop explained the mistake, but sent the broken text back as part of the conversation, and the server refused everything with status 500. Now `_readable()` replaces it first.
 
 **Why the workflow is the default.** Every failure has the same nine kinds of evidence, and all of them fit into one prompt. There is nothing to plan. The agent would pay off with evidence that is expensive or too large to send, such as server logs or the whole source code. It stays in the product as a setting, and the evaluation compares both.
 
@@ -230,7 +232,7 @@ This is the classic RAG path: embed the question, search, put the five best sect
 
 [`llm.py`](../backend/src/faultnote/ai/llm.py)
 
-One class, about 220 lines, for every server that speaks the OpenAI chat format.
+One class, about 200 lines, for every server that speaks the OpenAI chat format.
 
 | Situation | What happens |
 | --- | --- |
@@ -245,6 +247,19 @@ The random part of the pause matters with many clients. Without it, all of them 
 
 - **Signed tool calls.** Gemini 3 signs each tool call in the field `extra_content`, and answers 400 when the next request comes without it. A client that keeps only the name and the arguments breaks in the second step of the agent. So `ToolCall` keeps the field and sends it back.
 - **Schemas without pointers.** Pydantic writes nested types as `$ref`. Not every server follows these pointers, so `inline_refs()` puts the types in place first.
+
+## Choosing a model
+
+There is no best model, only one that is good enough for this task at a price you accept. The order of the questions:
+
+1. **May the data leave the company?** If not, only a model on your own machine is left, for example through Ollama.
+2. **Can it use a schema and tools?** Without a schema, answers have to be repaired. Without tools, there is no agent.
+3. **Does it beat the rules on the test set?** `make eval` answers that in one table. Look at "wrong" first, then at "right", then at "quotes real".
+4. **What does it cost, and how long does a person wait?** Between two models with the same score, take the cheaper one.
+
+Only Qwen3 0.6B has been measured here, and it fails question 3. The settings file prepares two sensible next candidates: `qwen3:4b` for your own computer and `gemini-3.5-flash-lite` as a cheap hosted model. Both are untested in this project.
+
+A model name is a setting, not a decision for life. Providers retire models, so the same table has to be made again before each change.
 
 ## Cost and speed
 
