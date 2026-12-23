@@ -31,6 +31,7 @@ class ToolCall:
     id: str
     name: str
     arguments: str  # JSON written by the model, so it can be broken
+    extra: dict[str, Any] | None = None  # Gemini signs its calls, and refuses the next step without the signature
 
 
 @dataclass(frozen=True)
@@ -93,12 +94,12 @@ class OpenAICompatibleModel:
         for model in self._models:
             body = self._body(model, messages)
             if tools:
-                body["tools"] = tools
+                body["tools"] = [inline_refs(tool) for tool in tools]
                 body["tool_choice"] = "required" if must_use_tool else "auto"
             if schema:
                 body["response_format"] = {
                     "type": "json_schema",
-                    "json_schema": {"name": "answer", "strict": True, "schema": schema},
+                    "json_schema": {"name": "answer", "strict": True, "schema": inline_refs(schema)},
                 }
             started = time.perf_counter()
             try:
@@ -170,6 +171,7 @@ class OpenAICompatibleModel:
                     call.get("id") or f"call_{index}",
                     call["function"]["name"],
                     call["function"]["arguments"] or "{}",
+                    call.get("extra_content"),
                 )
                 for index, call in enumerate(message.get("tool_calls") or [])
             ],
@@ -191,3 +193,16 @@ def _retry_after(response: httpx.Response) -> float | None:
         return float(response.headers["retry-after"])
     except (KeyError, ValueError):
         return None
+
+
+def inline_refs(schema: Any, definitions: dict[str, Any] | None = None) -> Any:
+    """Pydantic puts nested types into `$defs` and points to them. Not every model server follows the pointers."""
+    if isinstance(schema, list):
+        return [inline_refs(item, definitions) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    definitions = schema.get("$defs", definitions or {})
+    if "$ref" in schema:
+        target = definitions[schema["$ref"].removeprefix("#/$defs/")]
+        return inline_refs({**target, **{key: value for key, value in schema.items() if key != "$ref"}}, definitions)
+    return {key: inline_refs(value, definitions) for key, value in schema.items() if key != "$defs"}

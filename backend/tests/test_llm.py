@@ -6,7 +6,10 @@ import httpx
 import pytest
 
 from faultnote.ai.llm import ModelError, OpenAICompatibleModel
+from faultnote.ai.tools import SUBMIT
+from faultnote.ai.triage import _assistant_message
 from faultnote.config import Settings
+from faultnote.models import Verdict
 
 Handler = Callable[[httpx.Request], httpx.Response]
 QUESTION = [{"role": "user", "content": "Why?"}]
@@ -59,6 +62,29 @@ async def test_reads_tool_calls() -> None:
     calls = [{"id": "a", "type": "function", "function": {"name": "get_page", "arguments": ""}}]
     reply = await model(lambda _: answer("", tool_calls=calls)).complete(QUESTION, tools=[{}])
     assert [(call.id, call.name, call.arguments) for call in reply.tool_calls] == [("a", "get_page", "{}")]
+
+
+async def test_a_signed_tool_call_goes_back_with_its_signature() -> None:
+    """Gemini 3 answers the next step with 400 when the signature is missing."""
+    signature = {"google": {"thought_signature": "abc"}}
+    function = {"name": "get_page", "arguments": "{}"}
+    calls = [{"id": "a", "type": "function", "function": function, "extra_content": signature}]
+    reply = await model(lambda _: answer("", tool_calls=calls)).complete(QUESTION, tools=[{}])
+    assert _assistant_message(reply)["tool_calls"] == calls
+
+
+async def test_schemas_are_sent_without_pointers() -> None:
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.content.decode())
+        return answer()
+
+    await model(handler).complete(QUESTION, schema=Verdict.model_json_schema(), tools=[SUBMIT.spec()])
+    assert "$ref" not in seen[0]
+    assert "$defs" not in seen[0]
+    quote = json.loads(seen[0])["response_format"]["json_schema"]["schema"]["properties"]["evidence"]["items"]
+    assert set(quote["properties"]) == {"source", "quote"}
 
 
 async def test_a_busy_server_is_asked_again(waits: list[float]) -> None:

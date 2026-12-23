@@ -230,7 +230,7 @@ This is the classic RAG path: embed the question, search, put the five best sect
 
 [`llm.py`](../backend/src/faultnote/ai/llm.py)
 
-One class, under 200 lines, for every server that speaks the OpenAI chat format.
+One class, about 220 lines, for every server that speaks the OpenAI chat format.
 
 | Situation | What happens |
 | --- | --- |
@@ -240,6 +240,11 @@ One class, under 200 lines, for every server that speaks the OpenAI chat format.
 | No answer at all | `ModelError`. The page shows the reason and offers another try |
 
 The random part of the pause matters with many clients. Without it, all of them come back at the same moment.
+
+"The same format" is only almost true. Two differences are handled here, both from the documentation and bug reports of others, not from an own run with Gemini:
+
+- **Signed tool calls.** Gemini 3 signs each tool call in the field `extra_content`, and answers 400 when the next request comes without it. A client that keeps only the name and the arguments breaks in the second step of the agent. So `ToolCall` keeps the field and sends it back.
+- **Schemas without pointers.** Pydantic writes nested types as `$ref`. Not every server follows these pointers, so `inline_refs()` puts the types in place first.
 
 ## Cost and speed
 

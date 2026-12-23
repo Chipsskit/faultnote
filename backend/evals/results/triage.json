@@ -860,6 +860,152 @@
  },
  {
   "split": "dev",
+  "method": "agent-v2",
+  "label": "Agent that picks its evidence",
+  "model": "qwen3-0.6b",
+  "faults": 16,
+  "correct": 0.25,
+  "correct_interval": [
+   0.0625,
+   0.5
+  ],
+  "wrong": 0.1875,
+  "asked": 0.5625,
+  "correct_without_checks": 0.25,
+  "wrong_without_checks": 0.25,
+  "per_cause": {
+   "environment": 0.5,
+   "product_bug": 0.0,
+   "test_bug": 0.0,
+   "timing": 0.5
+  },
+  "confusion": {
+   "environment": {
+    "environment": 2,
+    "needs_human": 2
+   },
+   "product_bug": {
+    "environment": 1,
+    "needs_human": 3
+   },
+   "test_bug": {
+    "environment": 1,
+    "needs_human": 2,
+    "timing": 1
+   },
+   "timing": {
+    "needs_human": 2,
+    "timing": 2
+   }
+  },
+  "quotes": 13,
+  "quotes_found": 0.9231,
+  "median_seconds": 29.8,
+  "mean_input_tokens": 8102,
+  "mean_output_tokens": 866,
+  "mean_model_calls": 4.5,
+  "mean_cost_usd": null,
+  "cases": [
+   {
+    "fault": "shop-01",
+    "expected": "test_bug",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-02",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-03",
+    "expected": "test_bug",
+    "cause": "needs_human",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-04",
+    "expected": "test_bug",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-05",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-06",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-07",
+    "expected": "product_bug",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-08",
+    "expected": "product_bug",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-09",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-10",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-11",
+    "expected": "timing",
+    "cause": "timing",
+    "proposed": "timing"
+   },
+   {
+    "fault": "shop-12",
+    "expected": "timing",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-13",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   },
+   {
+    "fault": "shop-14",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-15",
+    "expected": "environment",
+    "cause": "needs_human",
+    "proposed": "needs_human"
+   },
+   {
+    "fault": "shop-16",
+    "expected": "environment",
+    "cause": "environment",
+    "proposed": "environment"
+   }
+  ]
+ },
+ {
+  "split": "dev",
   "method": "cascade-v2",
   "label": "Rules first, then the model",
   "model": "qwen3-0.6b",

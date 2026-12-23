@@ -8,6 +8,7 @@ from conftest import ScriptedModel
 from evals.recorder import NotRecordedError, RecordedModel
 from evals.report import END, START, as_markdown, build_report, put_between_marks, short_table
 from evals.scoring import Answer, bootstrap, mean_reciprocal_rank, recall_at, score
+from faultnote.ai.llm import ModelError
 
 
 def test_right_wrong_and_asked_are_three_things() -> None:
@@ -48,6 +49,25 @@ async def test_a_recording_answers_without_the_model(tmp_path: Path) -> None:
     assert again == first
     with pytest.raises(NotRecordedError):
         await RecordedModel("m", file).complete([{"role": "user", "content": "Why not?"}])
+
+
+async def test_the_evaluation_waits_when_the_free_limit_is_reached(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    waits: list[float] = []
+
+    async def note(seconds: float) -> None:
+        waits.append(seconds)
+
+    monkeypatch.setattr("evals.recorder.asyncio.sleep", note)
+    busy = ModelError("The model server answered 429: slow down")
+    question = [{"role": "user", "content": "Why?"}]
+    reply = await RecordedModel("m", tmp_path / "m.jsonl", ScriptedModel(busy, "Because.")).complete(question)
+    assert reply.text == "Because."
+    assert waits == [60]
+    wrong_key = ScriptedModel(ModelError("The model server answered 401"))
+    with pytest.raises(ModelError, match="401"):
+        await RecordedModel("m", tmp_path / "n.jsonl", wrong_key).complete(question)
 
 
 def test_the_report_can_be_written_from_nothing() -> None:

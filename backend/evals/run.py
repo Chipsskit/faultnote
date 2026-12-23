@@ -18,7 +18,7 @@ from evals.recorder import NotRecordedError, RecordedModel
 from evals.report import as_markdown, build_report, put_between_marks, short_table
 from evals.retrieval_eval import run_retrieval
 from evals.triage_eval import METHODS, run_triage
-from faultnote.ai.llm import OpenAICompatibleModel
+from faultnote.ai.llm import ModelError, OpenAICompatibleModel
 from faultnote.config import Settings
 from faultnote.services import Services, open_services
 
@@ -44,12 +44,17 @@ def recorded_model(settings: Settings, name: str | None, replay: bool) -> Record
 
 async def triage(services: Services, args: argparse.Namespace) -> None:
     model = recorded_model(services.settings, args.model, args.replay)
-    methods = args.methods or list(METHODS)
-    rows = await run_triage(services, args.split, methods, model)
-    # Other models, splits and methods keep their rows.
-    fresh = {(row["split"], row["method"], row["model"]) for row in rows}
-    kept = [row for row in load("triage") or [] if (row["split"], row["method"], row["model"]) not in fresh]
-    save("triage", sorted(kept + rows, key=lambda r: (r["split"], r["model"] or "", list(METHODS).index(r["method"]))))
+    order = list(METHODS)
+    for method in args.methods or order:
+        try:
+            [row] = await run_triage(services, args.split, [method], model)
+        except ModelError as error:
+            # The answers so far are recorded, so the next run goes on from here.
+            print(f"{args.split:5} {method:15} not finished. {error}", flush=True)
+            continue
+        key = (row["split"], row["method"], row["model"])  # other models, splits and methods keep their rows
+        kept = [old for old in load("triage") or [] if (old["split"], old["method"], old["model"]) != key]
+        save("triage", sorted([*kept, row], key=lambda r: (r["split"], r["model"] or "", order.index(r["method"]))))
 
 
 GATED = "workflow-v2"

@@ -207,7 +207,12 @@ def _assistant_message(reply: Reply) -> Message:
     message: Message = {"role": "assistant", "content": reply.text}
     if reply.tool_calls:
         message["tool_calls"] = [
-            {"id": call.id, "type": "function", "function": {"name": call.name, "arguments": call.arguments}}
+            {
+                "id": call.id,
+                "type": "function",
+                "function": {"name": call.name, "arguments": call.arguments},
+                **({"extra_content": call.extra} if call.extra else {}),
+            }
             for call in reply.tool_calls
         ]
     return message

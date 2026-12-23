@@ -4,6 +4,7 @@ The key of a recording is a hash of the full request. Change one word of a promp
 recordings no longer match. That is on purpose: a new prompt has to be measured again.
 """
 
+import asyncio
 import hashlib
 import json
 from collections.abc import AsyncIterator
@@ -11,7 +12,9 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from faultnote.ai.llm import ChatModel, Message, Reply, ToolCall
+from faultnote.ai.llm import ChatModel, Message, ModelError, Reply, ToolCall
+
+_PATIENCE = 3
 
 
 class NotRecordedError(Exception):
@@ -43,11 +46,24 @@ class RecordedModel:
         if key not in self._known:
             if self._inner is None:
                 raise NotRecordedError("This request was never recorded. Run the evaluation with a real model.")
-            reply = await self._inner.complete(messages, tools=tools, must_use_tool=must_use_tool, schema=schema)
+            reply = await self._patiently(messages, tools=tools, must_use_tool=must_use_tool, schema=schema)
             self._save(key, asdict(reply))
         saved = dict(self._known[key])
         saved["tool_calls"] = [ToolCall(**call) for call in saved["tool_calls"]]
         return Reply(**saved)
+
+    async def _patiently(self, messages: list[Message], **options: Any) -> Reply:
+        """Free plans allow a few requests a minute. An evaluation has time, so it waits for the next minute."""
+        assert self._inner is not None
+        for _ in range(_PATIENCE):
+            try:
+                return await self._inner.complete(messages, **options)
+            except ModelError as error:
+                if "answered 429" not in str(error):
+                    raise
+                print("  The model server asks us to slow down. Waiting a minute.", flush=True)
+                await asyncio.sleep(60)
+        return await self._inner.complete(messages, **options)
 
     async def stream(self, messages: list[Message]) -> AsyncIterator[str]:
         """The evaluation needs whole answers, so a stream comes in one piece."""
