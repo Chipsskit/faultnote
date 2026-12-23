@@ -7,7 +7,7 @@ import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager, suppress
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -83,10 +83,13 @@ def create_app(
 
     if settings.web_dir.is_dir():
         app.mount("/assets", StaticFiles(directory=settings.web_dir / "assets"), name="assets")
+        files = {file.name: file for file in settings.web_dir.iterdir() if file.is_file()}
 
-        @app.get("/{path:path}", include_in_schema=False)
+        @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
         async def web(path: str) -> FileResponse:
-            """The React app decides what to show, so every other address gets the same page."""
-            return FileResponse(settings.web_dir / "index.html")
+            """The React app decides what to show, so every address of a page gets the same file."""
+            if path.startswith("v1/"):
+                raise HTTPException(404, "There is no such address.")
+            return FileResponse(files.get(path, files["index.html"]))
 
     return app

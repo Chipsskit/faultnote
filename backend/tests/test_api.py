@@ -200,14 +200,18 @@ def test_the_evaluation_report(client: TestClient, tmp_path: Path) -> None:
     assert client.get("/v1/evaluation").json() == {"triage": []}
 
 
-def test_every_other_address_shows_the_web_page(settings: Settings, tmp_path: Path) -> None:
+def test_the_server_delivers_the_web_page_and_its_files(settings: Settings, tmp_path: Path) -> None:
     (tmp_path / "assets").mkdir()
     (tmp_path / "index.html").write_text("<title>FaultNote</title>")
+    (tmp_path / "favicon.svg").write_text("<svg></svg>")
     with_web = settings.model_copy(update={"web_dir": tmp_path})
     with TestClient(create_app(with_web, embedder=WordEmbedder())) as client:
-        for address in ("/", "/failures/3", "/docs"):
+        for address in ("/", "/docs", "/runs/7", "/../.env"):
             page = client.get(address)
-            assert page.text == "<title>FaultNote</title>"
+            assert page.text == "<title>FaultNote</title>", address
             assert "default-src 'self'" in page.headers["content-security-policy"]
-        assert "swagger" in client.get("/api-docs").text.lower()
+        assert client.get("/favicon.svg").headers["content-type"].startswith("image/svg")
+        assert client.head("/").status_code == 200  # monitors ask like this
+        assert client.get("/v1/no-such-thing").status_code == 404
         assert client.get("/v1/runs").status_code == 401
+        assert "swagger" in client.get("/api-docs").text.lower()
