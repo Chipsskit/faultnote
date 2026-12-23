@@ -1,0 +1,124 @@
+{
+  "run": {
+    "ci_run_id": "5a48b5ea4c80",
+    "branch": "main",
+    "commit_sha": "fe2ba7d99eb9",
+    "commit_message": "Fix a typo",
+    "changed_files": [
+      "README.md"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "loans.spec.ts > shows the queue after sign-in",
+      "file": "loans.spec.ts",
+      "title": "shows the queue after sign-in",
+      "status": "passed",
+      "duration_ms": 316,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > filters the queue by status",
+      "file": "loans.spec.ts",
+      "title": "filters the queue by status",
+      "status": "passed",
+      "duration_ms": 251,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > shows income, EMI and score",
+      "file": "loans.spec.ts",
+      "title": "shows income, EMI and score",
+      "status": "failed",
+      "duration_ms": 1411,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 4,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > calculates how much an applicant can borrow",
+      "file": "loans.spec.ts",
+      "title": "calculates how much an applicant can borrow",
+      "status": "failed",
+      "duration_ms": 547,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 2,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > approves an application",
+      "file": "loans.spec.ts",
+      "title": "approves an application",
+      "status": "failed",
+      "duration_ms": 482,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 3,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > rejects an application with a reason",
+      "file": "loans.spec.ts",
+      "title": "rejects an application with a reason",
+      "status": "failed",
+      "duration_ms": 603,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 3,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    }
+  ]
+}

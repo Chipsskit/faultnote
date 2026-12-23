@@ -1,0 +1,99 @@
+{
+  "run": {
+    "ci_run_id": "fc9580bb51c8",
+    "branch": "main",
+    "commit_sha": "0fc6bc60cc4d",
+    "commit_message": "Update dependencies",
+    "changed_files": [
+      "apps/loans/page.js"
+    ],
+    "started_at": "2026-12-22T06:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "loans.spec.ts > shows the queue after sign-in",
+      "file": "loans.spec.ts",
+      "title": "shows the queue after sign-in",
+      "status": "passed",
+      "duration_ms": 248,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > filters the queue by status",
+      "file": "loans.spec.ts",
+      "title": "filters the queue by status",
+      "status": "passed",
+      "duration_ms": 235,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > shows income, EMI and score",
+      "file": "loans.spec.ts",
+      "title": "shows income, EMI and score",
+      "status": "passed",
+      "duration_ms": 249,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > calculates how much an applicant can borrow",
+      "file": "loans.spec.ts",
+      "title": "calculates how much an applicant can borrow",
+      "status": "passed",
+      "duration_ms": 462,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > approves an application",
+      "file": "loans.spec.ts",
+      "title": "approves an application",
+      "status": "flaky",
+      "duration_ms": 2227,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('decision')\nExpected: \"Approved\"\nReceived: \"Pending\"\nTimeout:  1500ms\n\nCall log:\n  - Expect \"toHaveText\" getByTestId('decision') with timeout 1500ms\n  - waiting for getByTestId('decision')\n    16 × locator resolved to <strong id=\"decision\" data-testid=\"decision\">Pending</strong>\n       - unexpected value \"Pending\"\n",
+        "snippet": "  44 |   await openApplication(page, 'Asha Rao')\n  45 |   await page.getByRole('button', { name: 'Approve' }).click()\n> 46 |   await expect(page.getByTestId('decision')).toHaveText('Approved')\n     |                                              ^\n  47 | })\n  48 |\n  49 | test('rejects an application with a reason', async ({ page }) => {",
+        "page_snapshot": "- strong: Pending",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 19
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 10
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/applications",
+            "status": 200,
+            "duration_ms": 10
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/decisions",
+            "status": null,
+            "duration_ms": 1513
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > rejects an application with a reason",
+      "file": "loans.spec.ts",
+      "title": "rejects an application with a reason",
+      "status": "passed",
+      "duration_ms": 313,
+      "retries": 0,
+      "failure": null
+    }
+  ]
+}

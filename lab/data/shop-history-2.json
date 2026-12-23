@@ -1,0 +1,68 @@
+{
+  "run": {
+    "ci_run_id": "5c6402564ed5",
+    "branch": "main",
+    "commit_sha": "387be5ceb0a3",
+    "commit_message": "Show prices in rupees",
+    "changed_files": [
+      "apps/shop/page.js"
+    ],
+    "started_at": "2026-12-21T00:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "shop.spec.ts > greets the customer after sign-in",
+      "file": "shop.spec.ts",
+      "title": "greets the customer after sign-in",
+      "status": "passed",
+      "duration_ms": 334,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > lists every product",
+      "file": "shop.spec.ts",
+      "title": "lists every product",
+      "status": "passed",
+      "duration_ms": 248,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > finds a product in any letter case",
+      "file": "shop.spec.ts",
+      "title": "finds a product in any letter case",
+      "status": "passed",
+      "duration_ms": 253,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > counts products in the cart",
+      "file": "shop.spec.ts",
+      "title": "counts products in the cart",
+      "status": "passed",
+      "duration_ms": 301,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > multiplies price by quantity",
+      "file": "shop.spec.ts",
+      "title": "multiplies price by quantity",
+      "status": "passed",
+      "duration_ms": 331,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > places an order",
+      "file": "shop.spec.ts",
+      "title": "places an order",
+      "status": "passed",
+      "duration_ms": 337,
+      "retries": 0,
+      "failure": null
+    }
+  ]
+}

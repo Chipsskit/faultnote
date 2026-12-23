@@ -1,0 +1,152 @@
+{
+  "run": {
+    "ci_run_id": "ed184800ba71",
+    "branch": "main",
+    "commit_sha": "6118a4a04337",
+    "commit_message": "Fix a typo in the footer",
+    "changed_files": [
+      "apps/shop/page.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "shop.spec.ts > greets the customer after sign-in",
+      "file": "shop.spec.ts",
+      "title": "greets the customer after sign-in",
+      "status": "failed",
+      "duration_ms": 1480,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function signIn(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByLabel('Email').fill('asha@example.com')\n  7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 4,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > lists every product",
+      "file": "shop.spec.ts",
+      "title": "lists every product",
+      "status": "failed",
+      "duration_ms": 449,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function signIn(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByLabel('Email').fill('asha@example.com')\n  7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 2,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > finds a product in any letter case",
+      "file": "shop.spec.ts",
+      "title": "finds a product in any letter case",
+      "status": "failed",
+      "duration_ms": 2403,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function signIn(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByLabel('Email').fill('asha@example.com')\n  7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 3,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > counts products in the cart",
+      "file": "shop.spec.ts",
+      "title": "counts products in the cart",
+      "status": "failed",
+      "duration_ms": 2393,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function signIn(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByLabel('Email').fill('asha@example.com')\n  7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 2,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > multiplies price by quantity",
+      "file": "shop.spec.ts",
+      "title": "multiplies price by quantity",
+      "status": "failed",
+      "duration_ms": 2381,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function signIn(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByLabel('Email').fill('asha@example.com')\n  7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 2,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > places an order",
+      "file": "shop.spec.ts",
+      "title": "places an order",
+      "status": "failed",
+      "duration_ms": 2356,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4310/\nCall log:\n  - navigating to \"http://127.0.0.1:4310/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function signIn(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByLabel('Email').fill('asha@example.com')\n  7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: 127.0.0.1\n      - text: refused to connect.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy and the firewall\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_CONNECTION_REFUSED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": null,
+            "duration_ms": 3,
+            "error": "net::ERR_CONNECTION_REFUSED"
+          }
+        ]
+      }
+    }
+  ]
+}

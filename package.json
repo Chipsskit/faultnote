@@ -1,0 +1,7 @@
+{
+  "name": "faultnote",
+  "private": true,
+  "type": "module",
+  "workspaces": ["reporter", "lab", "web"],
+  "engines": { "node": ">=22" }
+}

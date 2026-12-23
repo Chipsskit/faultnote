@@ -1,0 +1,68 @@
+{
+  "run": {
+    "ci_run_id": "91beefdac442",
+    "branch": "main",
+    "commit_sha": "dd53427e6a53",
+    "commit_message": "Label the search box",
+    "changed_files": [
+      "apps/shop/page.js"
+    ],
+    "started_at": "2026-12-21T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "shop.spec.ts > greets the customer after sign-in",
+      "file": "shop.spec.ts",
+      "title": "greets the customer after sign-in",
+      "status": "passed",
+      "duration_ms": 360,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > lists every product",
+      "file": "shop.spec.ts",
+      "title": "lists every product",
+      "status": "passed",
+      "duration_ms": 230,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > finds a product in any letter case",
+      "file": "shop.spec.ts",
+      "title": "finds a product in any letter case",
+      "status": "passed",
+      "duration_ms": 217,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > counts products in the cart",
+      "file": "shop.spec.ts",
+      "title": "counts products in the cart",
+      "status": "passed",
+      "duration_ms": 277,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > multiplies price by quantity",
+      "file": "shop.spec.ts",
+      "title": "multiplies price by quantity",
+      "status": "passed",
+      "duration_ms": 313,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > places an order",
+      "file": "shop.spec.ts",
+      "title": "places an order",
+      "status": "passed",
+      "duration_ms": 369,
+      "retries": 0,
+      "failure": null
+    }
+  ]
+}

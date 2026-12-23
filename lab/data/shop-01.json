@@ -1,0 +1,143 @@
+{
+  "run": {
+    "ci_run_id": "bbc164316e9e",
+    "branch": "main",
+    "commit_sha": "c691f8a6e677",
+    "commit_message": "Rename \"Add to cart\" to \"Add to basket\" (design request SHOP-214)",
+    "changed_files": [
+      "apps/shop/page.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "shop.spec.ts > greets the customer after sign-in",
+      "file": "shop.spec.ts",
+      "title": "greets the customer after sign-in",
+      "status": "passed",
+      "duration_ms": 255,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > lists every product",
+      "file": "shop.spec.ts",
+      "title": "lists every product",
+      "status": "passed",
+      "duration_ms": 235,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > finds a product in any letter case",
+      "file": "shop.spec.ts",
+      "title": "finds a product in any letter case",
+      "status": "passed",
+      "duration_ms": 205,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > counts products in the cart",
+      "file": "shop.spec.ts",
+      "title": "counts products in the cart",
+      "status": "failed",
+      "duration_ms": 3516,
+      "retries": 1,
+      "failure": {
+        "message": "TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for getByRole('listitem').filter({ hasText: 'Desk Lamp' }).getByRole('button', { name: 'Add to cart' })\n",
+        "snippet": "  10 |\n  11 | async function addToCart(page: Page, product: string) {\n> 12 |   await page.getByRole('listitem').filter({ hasText: product }).getByRole('button', { name: 'Add to cart' }).click()\n     |                                                                                                              ^\n  13 | }\n  14 |\n  15 | test('greets the customer after sign-in', async ({ page }) => {",
+        "page_snapshot": "- generic [ref=e1]:\n  - heading \"Tiny Shop\" [level=1] [ref=e2]\n  - generic [ref=e3]:\n    - generic [ref=e4]:\n      - text: Email\n      - textbox \"Email\" [ref=e5]: asha@example.com\n    - button \"Sign in\" [active] [ref=e6]\n  - status [ref=e7]: Hello, asha\n  - main [ref=e8]:\n    - generic [ref=e9]:\n      - text: Search\n      - searchbox \"Search\" [ref=e10]\n    - heading \"Products\" [level=2] [ref=e11]\n    - list [ref=e12]:\n      - listitem [ref=e13]:\n        - text: Blue Mug ₹250\n        - button \"Add to basket\" [ref=e14]\n      - listitem [ref=e15]:\n        - text: Desk Lamp ₹1,200\n        - button \"Add to basket\" [ref=e16]\n      - listitem [ref=e17]:\n        - text: Notebook ₹90\n        - button \"Add to basket\" [ref=e18]\n    - alert\n    - heading \"Cart (0)\" [level=2] [ref=e19]\n    - list\n    - paragraph [ref=e20]:\n      - text: \"Total:\"\n      - strong [ref=e21]: ₹0\n    - button \"Place order\" [ref=e22]\n    - status",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 18
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 10
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/products?q=",
+            "status": 200,
+            "duration_ms": 6
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > multiplies price by quantity",
+      "file": "shop.spec.ts",
+      "title": "multiplies price by quantity",
+      "status": "failed",
+      "duration_ms": 3547,
+      "retries": 1,
+      "failure": {
+        "message": "TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for getByRole('listitem').filter({ hasText: 'Blue Mug' }).getByRole('button', { name: 'Add to cart' })\n",
+        "snippet": "  10 |\n  11 | async function addToCart(page: Page, product: string) {\n> 12 |   await page.getByRole('listitem').filter({ hasText: product }).getByRole('button', { name: 'Add to cart' }).click()\n     |                                                                                                              ^\n  13 | }\n  14 |\n  15 | test('greets the customer after sign-in', async ({ page }) => {",
+        "page_snapshot": "- generic [ref=e1]:\n  - heading \"Tiny Shop\" [level=1] [ref=e2]\n  - generic [ref=e3]:\n    - generic [ref=e4]:\n      - text: Email\n      - textbox \"Email\" [ref=e5]: asha@example.com\n    - button \"Sign in\" [active] [ref=e6]\n  - status [ref=e7]: Hello, asha\n  - main [ref=e8]:\n    - generic [ref=e9]:\n      - text: Search\n      - searchbox \"Search\" [ref=e10]\n    - heading \"Products\" [level=2] [ref=e11]\n    - list [ref=e12]:\n      - listitem [ref=e13]:\n        - text: Blue Mug ₹250\n        - button \"Add to basket\" [ref=e14]\n      - listitem [ref=e15]:\n        - text: Desk Lamp ₹1,200\n        - button \"Add to basket\" [ref=e16]\n      - listitem [ref=e17]:\n        - text: Notebook ₹90\n        - button \"Add to basket\" [ref=e18]\n    - alert\n    - heading \"Cart (0)\" [level=2] [ref=e19]\n    - list\n    - paragraph [ref=e20]:\n      - text: \"Total:\"\n      - strong [ref=e21]: ₹0\n    - button \"Place order\" [ref=e22]\n    - status",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 22
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 11
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/products?q=",
+            "status": 200,
+            "duration_ms": 7
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > places an order",
+      "file": "shop.spec.ts",
+      "title": "places an order",
+      "status": "failed",
+      "duration_ms": 3548,
+      "retries": 1,
+      "failure": {
+        "message": "TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for getByRole('listitem').filter({ hasText: 'Blue Mug' }).getByRole('button', { name: 'Add to cart' })\n",
+        "snippet": "  10 |\n  11 | async function addToCart(page: Page, product: string) {\n> 12 |   await page.getByRole('listitem').filter({ hasText: product }).getByRole('button', { name: 'Add to cart' }).click()\n     |                                                                                                              ^\n  13 | }\n  14 |\n  15 | test('greets the customer after sign-in', async ({ page }) => {",
+        "page_snapshot": "- generic [ref=e1]:\n  - heading \"Tiny Shop\" [level=1] [ref=e2]\n  - generic [ref=e3]:\n    - generic [ref=e4]:\n      - text: Email\n      - textbox \"Email\" [ref=e5]: asha@example.com\n    - button \"Sign in\" [active] [ref=e6]\n  - status [ref=e7]: Hello, asha\n  - main [ref=e8]:\n    - generic [ref=e9]:\n      - text: Search\n      - searchbox \"Search\" [ref=e10]\n    - heading \"Products\" [level=2] [ref=e11]\n    - list [ref=e12]:\n      - listitem [ref=e13]:\n        - text: Blue Mug ₹250\n        - button \"Add to basket\" [ref=e14]\n      - listitem [ref=e15]:\n        - text: Desk Lamp ₹1,200\n        - button \"Add to basket\" [ref=e16]\n      - listitem [ref=e17]:\n        - text: Notebook ₹90\n        - button \"Add to basket\" [ref=e18]\n    - alert\n    - heading \"Cart (0)\" [level=2] [ref=e19]\n    - list\n    - paragraph [ref=e20]:\n      - text: \"Total:\"\n      - strong [ref=e21]: ₹0\n    - button \"Place order\" [ref=e22]\n    - status",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 17
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 10
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/products?q=",
+            "status": 200,
+            "duration_ms": 0
+          }
+        ]
+      }
+    }
+  ]
+}

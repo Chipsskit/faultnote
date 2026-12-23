@@ -1,0 +1,68 @@
+{
+  "run": {
+    "ci_run_id": "5ef463e1a102",
+    "branch": "main",
+    "commit_sha": "8d85c264da2c",
+    "commit_message": "Add a status filter",
+    "changed_files": [
+      "apps/loans/page.js"
+    ],
+    "started_at": "2026-12-21T12:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "loans.spec.ts > shows the queue after sign-in",
+      "file": "loans.spec.ts",
+      "title": "shows the queue after sign-in",
+      "status": "passed",
+      "duration_ms": 244,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > filters the queue by status",
+      "file": "loans.spec.ts",
+      "title": "filters the queue by status",
+      "status": "passed",
+      "duration_ms": 199,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > shows income, EMI and score",
+      "file": "loans.spec.ts",
+      "title": "shows income, EMI and score",
+      "status": "passed",
+      "duration_ms": 248,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > calculates how much an applicant can borrow",
+      "file": "loans.spec.ts",
+      "title": "calculates how much an applicant can borrow",
+      "status": "passed",
+      "duration_ms": 445,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > approves an application",
+      "file": "loans.spec.ts",
+      "title": "approves an application",
+      "status": "passed",
+      "duration_ms": 278,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > rejects an application with a reason",
+      "file": "loans.spec.ts",
+      "title": "rejects an application with a reason",
+      "status": "passed",
+      "duration_ms": 316,
+      "retries": 0,
+      "failure": null
+    }
+  ]
+}

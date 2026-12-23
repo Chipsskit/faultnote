@@ -1,0 +1,152 @@
+{
+  "run": {
+    "ci_run_id": "edbbae86e299",
+    "branch": "main",
+    "commit_sha": "1b7a6911258c",
+    "commit_message": "wip",
+    "changed_files": [
+      "apps/loans/page.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "loans.spec.ts > shows the queue after sign-in",
+      "file": "loans.spec.ts",
+      "title": "shows the queue after sign-in",
+      "status": "failed",
+      "duration_ms": 547,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://loans.staging.invalid/\nCall log:\n  - navigating to \"http://loans.staging.invalid/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: loans.staging.invalid\n      - text: ’s server IP address could not be found.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy, firewall, and DNS configuration\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_NAME_NOT_RESOLVED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://loans.staging.invalid/",
+            "status": null,
+            "duration_ms": 6,
+            "error": "net::ERR_NAME_NOT_RESOLVED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > filters the queue by status",
+      "file": "loans.spec.ts",
+      "title": "filters the queue by status",
+      "status": "failed",
+      "duration_ms": 489,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://loans.staging.invalid/\nCall log:\n  - navigating to \"http://loans.staging.invalid/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: loans.staging.invalid\n      - text: ’s server IP address could not be found.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy, firewall, and DNS configuration\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_NAME_NOT_RESOLVED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://loans.staging.invalid/",
+            "status": null,
+            "duration_ms": 5,
+            "error": "net::ERR_NAME_NOT_RESOLVED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > shows income, EMI and score",
+      "file": "loans.spec.ts",
+      "title": "shows income, EMI and score",
+      "status": "failed",
+      "duration_ms": 441,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://loans.staging.invalid/\nCall log:\n  - navigating to \"http://loans.staging.invalid/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: loans.staging.invalid\n      - text: ’s server IP address could not be found.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy, firewall, and DNS configuration\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_NAME_NOT_RESOLVED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://loans.staging.invalid/",
+            "status": null,
+            "duration_ms": 1,
+            "error": "net::ERR_NAME_NOT_RESOLVED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > calculates how much an applicant can borrow",
+      "file": "loans.spec.ts",
+      "title": "calculates how much an applicant can borrow",
+      "status": "failed",
+      "duration_ms": 410,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://loans.staging.invalid/\nCall log:\n  - navigating to \"http://loans.staging.invalid/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: loans.staging.invalid\n      - text: ’s server IP address could not be found.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy, firewall, and DNS configuration\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_NAME_NOT_RESOLVED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://loans.staging.invalid/",
+            "status": null,
+            "duration_ms": 2,
+            "error": "net::ERR_NAME_NOT_RESOLVED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > approves an application",
+      "file": "loans.spec.ts",
+      "title": "approves an application",
+      "status": "failed",
+      "duration_ms": 626,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://loans.staging.invalid/\nCall log:\n  - navigating to \"http://loans.staging.invalid/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: loans.staging.invalid\n      - text: ’s server IP address could not be found.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy, firewall, and DNS configuration\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_NAME_NOT_RESOLVED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://loans.staging.invalid/",
+            "status": null,
+            "duration_ms": 2,
+            "error": "net::ERR_NAME_NOT_RESOLVED"
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > rejects an application with a reason",
+      "file": "loans.spec.ts",
+      "title": "rejects an application with a reason",
+      "status": "failed",
+      "duration_ms": 621,
+      "retries": 1,
+      "failure": {
+        "message": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://loans.staging.invalid/\nCall log:\n  - navigating to \"http://loans.staging.invalid/\", waiting until \"load\"\n",
+        "snippet": "  3 |\n  4 | async function openDesk(page: Page) {\n> 5 |   await page.goto('/')\n    |              ^\n  6 |   await page.getByRole('button', { name: 'Sign in as analyst' }).click()\n  7 |   await expect(page.getByText('Signed in as Analyst')).toBeVisible()\n  8 | }",
+        "page_snapshot": "- generic [ref=e3]:\n  - generic [ref=e6]:\n    - heading \"This site can’t be reached\" [level=1] [ref=e7]\n    - paragraph [ref=e8]:\n      - strong [ref=e9]: loans.staging.invalid\n      - text: ’s server IP address could not be found.\n    - generic [ref=e10]:\n      - paragraph [ref=e11]: \"Try:\"\n      - list [ref=e12]:\n        - listitem [ref=e13]: Checking the connection\n        - listitem [ref=e14]:\n          - link \"Checking the proxy, firewall, and DNS configuration\" [ref=e15] [cursor=pointer]:\n            - /url: \"#buttons\"\n    - generic [ref=e16]: ERR_NAME_NOT_RESOLVED\n  - generic [ref=e17]:\n    - button \"Reload\" [ref=e19] [cursor=pointer]\n    - button \"Details\" [ref=e20] [cursor=pointer]",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://loans.staging.invalid/",
+            "status": null,
+            "duration_ms": 5,
+            "error": "net::ERR_NAME_NOT_RESOLVED"
+          }
+        ]
+      }
+    }
+  ]
+}

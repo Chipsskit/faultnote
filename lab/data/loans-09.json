@@ -1,0 +1,95 @@
+{
+  "run": {
+    "ci_run_id": "ebda58004c60",
+    "branch": "main",
+    "commit_sha": "f20e62272404",
+    "commit_message": "Show the credit score in the details",
+    "changed_files": [
+      "apps/loans/page.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "loans.spec.ts > shows the queue after sign-in",
+      "file": "loans.spec.ts",
+      "title": "shows the queue after sign-in",
+      "status": "passed",
+      "duration_ms": 229,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > filters the queue by status",
+      "file": "loans.spec.ts",
+      "title": "filters the queue by status",
+      "status": "passed",
+      "duration_ms": 211,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > shows income, EMI and score",
+      "file": "loans.spec.ts",
+      "title": "shows income, EMI and score",
+      "status": "failed",
+      "duration_ms": 3584,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Score 790')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Score 790') with timeout 1500ms\n  - waiting for getByText('Score 790')\n",
+        "snippet": "  32 | test('shows income, EMI and score', async ({ page }) => {\n  33 |   await openApplication(page, 'Meera Nair')\n> 34 |   await expect(page.getByText('Score 790')).toBeVisible()\n     |                                             ^\n  35 | })\n  36 |\n  37 | test('calculates how much an applicant can borrow', async ({ page }) => {",
+        "page_snapshot": "- heading \"Loan Desk\" [level=1]\n- button \"Sign in as analyst\"\n- status: Signed in as Analyst\n- main:\n  - heading \"Loan applications\" [level=2]\n  - text: Status\n  - combobox \"Status\":\n    - option \"All\" [selected]\n    - option \"Pending\"\n    - option \"Approved\"\n  - paragraph: 3 applications\n  - table:\n    - rowgroup:\n      - row \"Applicant Amount Status\":\n        - columnheader \"Applicant\"\n        - columnheader \"Amount\"\n        - columnheader \"Status\"\n    - rowgroup:\n      - row \"Asha Rao ₹9,00,000 Pending\":\n        - cell \"Asha Rao\":\n          - button \"Asha Rao\"\n        - cell \"₹9,00,000\"\n        - cell \"Pending\"\n      - row \"Imran Shaikh ₹25,00,000 Pending\":\n        - cell \"Imran Shaikh\":\n          - button \"Imran Shaikh\"\n        - cell \"₹25,00,000\"\n        - cell \"Pending\"\n      - row \"Meera Nair ₹4,00,000 Approved\":\n        - cell \"Meera Nair\":\n          - button \"Meera Nair\"\n        - cell \"₹4,00,000\"\n        - cell \"Approved\"\n  - region \"Meera Nair\":\n    - heading \"Meera Nair\" [level=3]\n    - paragraph\n    - button \"Check eligibility\"\n    - status\n    - text: Reason\n    - textbox \"Reason\"\n    - button \"Approve\"\n    - button \"Reject\"\n    - paragraph:\n      - text: \"Decision:\"\n      - strong\n    - alert",
+        "console": [
+          "uncaught: Cannot read properties of null (reading 'toFixed')"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 14
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 12
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/applications",
+            "status": 200,
+            "duration_ms": 7
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > calculates how much an applicant can borrow",
+      "file": "loans.spec.ts",
+      "title": "calculates how much an applicant can borrow",
+      "status": "passed",
+      "duration_ms": 478,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > approves an application",
+      "file": "loans.spec.ts",
+      "title": "approves an application",
+      "status": "passed",
+      "duration_ms": 275,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > rejects an application with a reason",
+      "file": "loans.spec.ts",
+      "title": "rejects an application with a reason",
+      "status": "passed",
+      "duration_ms": 307,
+      "retries": 0,
+      "failure": null
+    }
+  ]
+}

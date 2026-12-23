@@ -1,0 +1,218 @@
+[
+  {
+    "id": "shop-01",
+    "app": "shop",
+    "cause": "test_bug",
+    "why": "The button has a new name. The tests look for the old one."
+  },
+  {
+    "id": "shop-02",
+    "app": "shop",
+    "cause": "test_bug",
+    "why": "The confirmation has new wording. The order itself works."
+  },
+  {
+    "id": "shop-03",
+    "app": "shop",
+    "cause": "test_bug",
+    "why": "The price changed on purpose. The test expects the old total."
+  },
+  {
+    "id": "shop-04",
+    "app": "shop",
+    "cause": "test_bug",
+    "why": "Checkout has a new required field that the test does not fill."
+  },
+  {
+    "id": "shop-05",
+    "app": "shop",
+    "cause": "product_bug",
+    "why": "The total ignores the quantity."
+  },
+  {
+    "id": "shop-06",
+    "app": "shop",
+    "cause": "product_bug",
+    "why": "The last product is dropped."
+  },
+  {
+    "id": "shop-07",
+    "app": "shop",
+    "cause": "product_bug",
+    "why": "The click handler throws, so no order is sent."
+  },
+  {
+    "id": "shop-08",
+    "app": "shop",
+    "cause": "product_bug",
+    "why": "The server reads a coupon that is not there and answers 500."
+  },
+  {
+    "id": "shop-09",
+    "app": "shop",
+    "cause": "timing",
+    "why": "The catalogue is correct but answers after 2.6 seconds."
+  },
+  {
+    "id": "shop-10",
+    "app": "shop",
+    "cause": "timing",
+    "why": "The cart is updated after 2.4 seconds."
+  },
+  {
+    "id": "shop-11",
+    "app": "shop",
+    "cause": "timing",
+    "why": "One slow answer. The retry passes."
+  },
+  {
+    "id": "shop-12",
+    "app": "shop",
+    "cause": "timing",
+    "why": "The confirmation arrives after 3 seconds."
+  },
+  {
+    "id": "shop-13",
+    "app": "shop",
+    "cause": "environment",
+    "why": "The server never started."
+  },
+  {
+    "id": "shop-14",
+    "app": "shop",
+    "cause": "environment",
+    "why": "The database does not answer. Every call returns 503."
+  },
+  {
+    "id": "shop-15",
+    "app": "shop",
+    "cause": "environment",
+    "why": "The password of the shared test account has expired."
+  },
+  {
+    "id": "shop-16",
+    "app": "shop",
+    "cause": "environment",
+    "why": "The payment sandbox is down. The commit is a red herring."
+  },
+  {
+    "id": "loans-01",
+    "app": "loans",
+    "cause": "test_bug",
+    "why": "The heading has a new name."
+  },
+  {
+    "id": "loans-02",
+    "app": "loans",
+    "cause": "test_bug",
+    "why": "The same amount is now written as \"₹12 lakh\"."
+  },
+  {
+    "id": "loans-03",
+    "app": "loans",
+    "cause": "test_bug",
+    "why": "The text field became a list, so the test cannot type into it."
+  },
+  {
+    "id": "loans-04",
+    "app": "loans",
+    "cause": "test_bug",
+    "why": "The rule changed on purpose. The test expects the old amount."
+  },
+  {
+    "id": "loans-05",
+    "app": "loans",
+    "cause": "test_bug",
+    "why": "Approving now needs a second click that the test does not make."
+  },
+  {
+    "id": "loans-06",
+    "app": "loans",
+    "cause": "product_bug",
+    "why": "Approving stores \"Rejected\"."
+  },
+  {
+    "id": "loans-07",
+    "app": "loans",
+    "cause": "product_bug",
+    "why": "The amount ignores the existing EMI, against the formula shown beside it."
+  },
+  {
+    "id": "loans-08",
+    "app": "loans",
+    "cause": "product_bug",
+    "why": "The filter returns every status."
+  },
+  {
+    "id": "loans-09",
+    "app": "loans",
+    "cause": "product_bug",
+    "why": "A missing score crashes the details panel."
+  },
+  {
+    "id": "loans-10",
+    "app": "loans",
+    "cause": "product_bug",
+    "why": "Rejecting fails with a database error in our own code."
+  },
+  {
+    "id": "loans-11",
+    "app": "loans",
+    "cause": "timing",
+    "why": "The calculation takes 4 seconds. The page still says \"Calculating…\"."
+  },
+  {
+    "id": "loans-12",
+    "app": "loans",
+    "cause": "timing",
+    "why": "The queue arrives after 2.7 seconds."
+  },
+  {
+    "id": "loans-13",
+    "app": "loans",
+    "cause": "timing",
+    "why": "One slow answer. The retry passes."
+  },
+  {
+    "id": "loans-14",
+    "app": "loans",
+    "cause": "timing",
+    "why": "The button becomes clickable after 2.6 seconds."
+  },
+  {
+    "id": "loans-15",
+    "app": "loans",
+    "cause": "timing",
+    "why": "A loading layer covers the page for 2.6 seconds."
+  },
+  {
+    "id": "loans-16",
+    "app": "loans",
+    "cause": "environment",
+    "why": "The server dies in the middle of the run."
+  },
+  {
+    "id": "loans-17",
+    "app": "loans",
+    "cause": "environment",
+    "why": "Another team's service is unreachable. The commit is a red herring."
+  },
+  {
+    "id": "loans-18",
+    "app": "loans",
+    "cause": "environment",
+    "why": "The test database was never filled."
+  },
+  {
+    "id": "loans-19",
+    "app": "loans",
+    "cause": "environment",
+    "why": "The base URL points to a host that does not exist."
+  },
+  {
+    "id": "loans-20",
+    "app": "loans",
+    "cause": "environment",
+    "why": "The sign-in sandbox refuses the test tenant."
+  }
+]

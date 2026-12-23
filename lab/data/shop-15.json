@@ -1,0 +1,200 @@
+{
+  "run": {
+    "ci_run_id": "9fddd710cd40",
+    "branch": "main",
+    "commit_sha": "8fee55c15685",
+    "commit_message": "Add product images",
+    "changed_files": [
+      "apps/shop/page.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "shop.spec.ts > greets the customer after sign-in",
+      "file": "shop.spec.ts",
+      "title": "greets the customer after sign-in",
+      "status": "failed",
+      "duration_ms": 3543,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Hello, asha')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Hello, asha') with timeout 1500ms\n  - waiting for getByText('Hello, asha')\n",
+        "snippet": "   6 |   await page.getByLabel('Email').fill('asha@example.com')\n   7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n>  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()\n     |                                               ^\n   9 | }\n  10 |\n  11 | async function addToCart(page: Page, product: string) {",
+        "page_snapshot": "- heading \"Tiny Shop\" [level=1]\n- text: Email\n- textbox \"Email\": asha@example.com\n- button \"Sign in\"\n- status: \"Sign-in failed: Test account password expired on 2026-12-20. Ask the platform team to renew it.\"",
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 26
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 403,
+            "duration_ms": 10,
+            "body": "{\"error\":\"Test account password expired on 2026-12-20. Ask the platform team to renew it.\"}"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > lists every product",
+      "file": "shop.spec.ts",
+      "title": "lists every product",
+      "status": "failed",
+      "duration_ms": 3457,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Hello, asha')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Hello, asha') with timeout 1500ms\n  - waiting for getByText('Hello, asha')\n",
+        "snippet": "   6 |   await page.getByLabel('Email').fill('asha@example.com')\n   7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n>  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()\n     |                                               ^\n   9 | }\n  10 |\n  11 | async function addToCart(page: Page, product: string) {",
+        "page_snapshot": "- heading \"Tiny Shop\" [level=1]\n- text: Email\n- textbox \"Email\": asha@example.com\n- button \"Sign in\"\n- status: \"Sign-in failed: Test account password expired on 2026-12-20. Ask the platform team to renew it.\"",
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 22
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 403,
+            "duration_ms": 7,
+            "body": "{\"error\":\"Test account password expired on 2026-12-20. Ask the platform team to renew it.\"}"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > finds a product in any letter case",
+      "file": "shop.spec.ts",
+      "title": "finds a product in any letter case",
+      "status": "failed",
+      "duration_ms": 3521,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Hello, asha')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Hello, asha') with timeout 1500ms\n  - waiting for getByText('Hello, asha')\n",
+        "snippet": "   6 |   await page.getByLabel('Email').fill('asha@example.com')\n   7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n>  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()\n     |                                               ^\n   9 | }\n  10 |\n  11 | async function addToCart(page: Page, product: string) {",
+        "page_snapshot": "- heading \"Tiny Shop\" [level=1]\n- text: Email\n- textbox \"Email\": asha@example.com\n- button \"Sign in\"\n- status: \"Sign-in failed: Test account password expired on 2026-12-20. Ask the platform team to renew it.\"",
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 21
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 403,
+            "duration_ms": 11,
+            "body": "{\"error\":\"Test account password expired on 2026-12-20. Ask the platform team to renew it.\"}"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > counts products in the cart",
+      "file": "shop.spec.ts",
+      "title": "counts products in the cart",
+      "status": "failed",
+      "duration_ms": 3856,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Hello, asha')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Hello, asha') with timeout 1500ms\n  - waiting for getByText('Hello, asha')\n",
+        "snippet": "   6 |   await page.getByLabel('Email').fill('asha@example.com')\n   7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n>  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()\n     |                                               ^\n   9 | }\n  10 |\n  11 | async function addToCart(page: Page, product: string) {",
+        "page_snapshot": "- heading \"Tiny Shop\" [level=1]\n- text: Email\n- textbox \"Email\": asha@example.com\n- button \"Sign in\"\n- status: \"Sign-in failed: Test account password expired on 2026-12-20. Ask the platform team to renew it.\"",
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 28
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 403,
+            "duration_ms": 14,
+            "body": "{\"error\":\"Test account password expired on 2026-12-20. Ask the platform team to renew it.\"}"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > multiplies price by quantity",
+      "file": "shop.spec.ts",
+      "title": "multiplies price by quantity",
+      "status": "failed",
+      "duration_ms": 3620,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Hello, asha')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Hello, asha') with timeout 1500ms\n  - waiting for getByText('Hello, asha')\n",
+        "snippet": "   6 |   await page.getByLabel('Email').fill('asha@example.com')\n   7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n>  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()\n     |                                               ^\n   9 | }\n  10 |\n  11 | async function addToCart(page: Page, product: string) {",
+        "page_snapshot": "- heading \"Tiny Shop\" [level=1]\n- text: Email\n- textbox \"Email\": asha@example.com\n- button \"Sign in\"\n- status: \"Sign-in failed: Test account password expired on 2026-12-20. Ask the platform team to renew it.\"",
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 31
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 403,
+            "duration_ms": 13,
+            "body": "{\"error\":\"Test account password expired on 2026-12-20. Ask the platform team to renew it.\"}"
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop.spec.ts > places an order",
+      "file": "shop.spec.ts",
+      "title": "places an order",
+      "status": "failed",
+      "duration_ms": 3692,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Hello, asha')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Hello, asha') with timeout 1500ms\n  - waiting for getByText('Hello, asha')\n",
+        "snippet": "   6 |   await page.getByLabel('Email').fill('asha@example.com')\n   7 |   await page.getByRole('button', { name: 'Sign in' }).click()\n>  8 |   await expect(page.getByText('Hello, asha')).toBeVisible()\n     |                                               ^\n   9 | }\n  10 |\n  11 | async function addToCart(page: Page, product: string) {",
+        "page_snapshot": "- heading \"Tiny Shop\" [level=1]\n- text: Email\n- textbox \"Email\": asha@example.com\n- button \"Sign in\"\n- status: \"Sign-in failed: Test account password expired on 2026-12-20. Ask the platform team to renew it.\"",
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 23
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 403,
+            "duration_ms": 16,
+            "body": "{\"error\":\"Test account password expired on 2026-12-20. Ask the platform team to renew it.\"}"
+          }
+        ]
+      }
+    }
+  ]
+}

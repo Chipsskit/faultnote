@@ -1,0 +1,99 @@
+{
+  "run": {
+    "ci_run_id": "b3124dd9144e",
+    "branch": "main",
+    "commit_sha": "9c42ecc47cdb",
+    "commit_message": "Apply the January lending policy: income multiple 40, was 48",
+    "changed_files": [
+      "apps/loans/policy.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "loans.spec.ts > shows the queue after sign-in",
+      "file": "loans.spec.ts",
+      "title": "shows the queue after sign-in",
+      "status": "passed",
+      "duration_ms": 245,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > filters the queue by status",
+      "file": "loans.spec.ts",
+      "title": "filters the queue by status",
+      "status": "passed",
+      "duration_ms": 192,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > shows income, EMI and score",
+      "file": "loans.spec.ts",
+      "title": "shows income, EMI and score",
+      "status": "passed",
+      "duration_ms": 240,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > calculates how much an applicant can borrow",
+      "file": "loans.spec.ts",
+      "title": "calculates how much an applicant can borrow",
+      "status": "failed",
+      "duration_ms": 3646,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Eligible up to ₹12,00,000')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Eligible up to ₹12,00,000') with timeout 1500ms\n  - waiting for getByText('Eligible up to ₹12,00,000')\n",
+        "snippet": "  38 |   await openApplication(page, 'Asha Rao')\n  39 |   await page.getByRole('button', { name: 'Check eligibility' }).click()\n> 40 |   await expect(page.getByText('Eligible up to ₹12,00,000')).toBeVisible()\n     |                                                             ^\n  41 | })\n  42 |\n  43 | test('approves an application', async ({ page }) => {",
+        "page_snapshot": "- heading \"Loan Desk\" [level=1]\n- button \"Sign in as analyst\"\n- status: Signed in as Analyst\n- main:\n  - heading \"Loan applications\" [level=2]\n  - text: Status\n  - combobox \"Status\":\n    - option \"All\" [selected]\n    - option \"Pending\"\n    - option \"Approved\"\n  - paragraph: 3 applications\n  - table:\n    - rowgroup:\n      - row \"Applicant Amount Status\":\n        - columnheader \"Applicant\"\n        - columnheader \"Amount\"\n        - columnheader \"Status\"\n    - rowgroup:\n      - row \"Asha Rao ₹9,00,000 Pending\":\n        - cell \"Asha Rao\":\n          - button \"Asha Rao\"\n        - cell \"₹9,00,000\"\n        - cell \"Pending\"\n      - row \"Imran Shaikh ₹25,00,000 Pending\":\n        - cell \"Imran Shaikh\":\n          - button \"Imran Shaikh\"\n        - cell \"₹25,00,000\"\n        - cell \"Pending\"\n      - row \"Meera Nair ₹4,00,000 Approved\":\n        - cell \"Meera Nair\":\n          - button \"Meera Nair\"\n        - cell \"₹4,00,000\"\n        - cell \"Approved\"\n  - region \"Asha Rao\":\n    - heading \"Asha Rao\" [level=3]\n    - paragraph: Income ₹35,000 · Existing EMI ₹10,000 · Score 742\n    - button \"Check eligibility\"\n    - status: Eligible up to ₹10,00,000 (income ₹35,000 minus EMI ₹10,000, times 40)\n    - text: Reason\n    - textbox \"Reason\"\n    - button \"Approve\"\n    - button \"Reject\"\n    - paragraph:\n      - text: \"Decision:\"\n      - strong: Pending\n    - alert",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 17
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 12
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/applications",
+            "status": 200,
+            "duration_ms": 2
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/eligibility",
+            "status": 200,
+            "duration_ms": 152
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > approves an application",
+      "file": "loans.spec.ts",
+      "title": "approves an application",
+      "status": "passed",
+      "duration_ms": 353,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > rejects an application with a reason",
+      "file": "loans.spec.ts",
+      "title": "rejects an application with a reason",
+      "status": "passed",
+      "duration_ms": 321,
+      "retries": 0,
+      "failure": null
+    }
+  ]
+}

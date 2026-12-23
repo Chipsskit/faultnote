@@ -1,0 +1,93 @@
+{
+  "run": {
+    "ci_run_id": "0129266db227",
+    "branch": "main",
+    "commit_sha": "2cc93e06e178",
+    "commit_message": "Disable Approve until the score is ready",
+    "changed_files": [
+      "apps/loans/page.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "loans.spec.ts > shows the queue after sign-in",
+      "file": "loans.spec.ts",
+      "title": "shows the queue after sign-in",
+      "status": "passed",
+      "duration_ms": 285,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > filters the queue by status",
+      "file": "loans.spec.ts",
+      "title": "filters the queue by status",
+      "status": "passed",
+      "duration_ms": 235,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > shows income, EMI and score",
+      "file": "loans.spec.ts",
+      "title": "shows income, EMI and score",
+      "status": "passed",
+      "duration_ms": 288,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > calculates how much an applicant can borrow",
+      "file": "loans.spec.ts",
+      "title": "calculates how much an applicant can borrow",
+      "status": "passed",
+      "duration_ms": 522,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "loans.spec.ts > approves an application",
+      "file": "loans.spec.ts",
+      "title": "approves an application",
+      "status": "failed",
+      "duration_ms": 3620,
+      "retries": 1,
+      "failure": {
+        "message": "TimeoutError: locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Approve' })\n    - locator resolved to <button disabled id=\"approve\">Approve</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    3 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 500ms\n",
+        "snippet": "  43 | test('approves an application', async ({ page }) => {\n  44 |   await openApplication(page, 'Asha Rao')\n> 45 |   await page.getByRole('button', { name: 'Approve' }).click()\n     |                                                       ^\n  46 |   await expect(page.getByTestId('decision')).toHaveText('Approved')\n  47 | })\n  48 |",
+        "page_snapshot": "- generic [ref=e1]:\n  - heading \"Loan Desk\" [level=1] [ref=e2]\n  - button \"Sign in as analyst\" [ref=e3]\n  - status [ref=e4]: Signed in as Analyst\n  - main [ref=e5]:\n    - heading \"Loan applications\" [level=2] [ref=e6]\n    - generic [ref=e7]:\n      - text: Status\n      - combobox \"Status\" [ref=e8]:\n        - option \"All\" [selected]\n        - option \"Pending\"\n        - option \"Approved\"\n    - paragraph [ref=e9]: 3 applications\n    - table [ref=e10]:\n      - rowgroup [ref=e11]:\n        - row [ref=e12]:\n          - columnheader \"Applicant\" [ref=e13]\n          - columnheader \"Amount\" [ref=e14]\n          - columnheader \"Status\" [ref=e15]\n      - rowgroup [ref=e16]:\n        - row [ref=e17]:\n          - cell [ref=e18]:\n            - button \"Asha Rao\" [active] [ref=e19]\n          - cell \"₹9,00,000\" [ref=e20]\n          - cell \"Pending\" [ref=e21]\n        - row [ref=e22]:\n          - cell [ref=e23]:\n            - button \"Imran Shaikh\" [ref=e24]\n          - cell \"₹25,00,000\" [ref=e25]\n          - cell \"Pending\" [ref=e26]\n        - row [ref=e27]:\n          - cell [ref=e28]:\n            - button \"Meera Nair\" [ref=e29]\n          - cell \"₹4,00,000\" [ref=e30]\n          - cell \"Approved\" [ref=e31]\n    - region \"Asha Rao\" [ref=e32]:\n      - heading \"Asha Rao\" [level=3] [ref=e33]\n      - paragraph [ref=e34]: Income ₹35,000 · Existing EMI ₹10,000 · Score 742\n      - button \"Check eligibility\" [ref=e35]\n      - status\n      - generic [ref=e36]:\n        - text: Reason\n        - textbox \"Reason\" [ref=e37]\n      - button \"Approve\" [disabled] [ref=e38]\n      - button \"Reject\" [ref=e39]\n      - paragraph [ref=e40]:\n        - text: \"Decision:\"\n        - strong [ref=e41]: Pending\n      - alert",
+        "console": [],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 16
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 11
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/applications",
+            "status": 200,
+            "duration_ms": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "loans.spec.ts > rejects an application with a reason",
+      "file": "loans.spec.ts",
+      "title": "rejects an application with a reason",
+      "status": "passed",
+      "duration_ms": 399,
+      "retries": 0,
+      "failure": null
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "run": {
+    "ci_run_id": "1d629d9d5c33",
+    "branch": "main",
+    "commit_sha": "b695ab58eee1",
+    "commit_message": "Ask for a phone number at checkout, the courier needs it",
+    "changed_files": [
+      "apps/shop/page.js",
+      "apps/shop/orders.js"
+    ],
+    "started_at": "2026-12-22T18:00:00.000Z"
+  },
+  "tests": [
+    {
+      "key": "shop.spec.ts > greets the customer after sign-in",
+      "file": "shop.spec.ts",
+      "title": "greets the customer after sign-in",
+      "status": "passed",
+      "duration_ms": 280,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > lists every product",
+      "file": "shop.spec.ts",
+      "title": "lists every product",
+      "status": "passed",
+      "duration_ms": 220,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > finds a product in any letter case",
+      "file": "shop.spec.ts",
+      "title": "finds a product in any letter case",
+      "status": "passed",
+      "duration_ms": 227,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > counts products in the cart",
+      "file": "shop.spec.ts",
+      "title": "counts products in the cart",
+      "status": "passed",
+      "duration_ms": 273,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > multiplies price by quantity",
+      "file": "shop.spec.ts",
+      "title": "multiplies price by quantity",
+      "status": "passed",
+      "duration_ms": 307,
+      "retries": 0,
+      "failure": null
+    },
+    {
+      "key": "shop.spec.ts > places an order",
+      "file": "shop.spec.ts",
+      "title": "places an order",
+      "status": "failed",
+      "duration_ms": 3855,
+      "retries": 1,
+      "failure": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Order 1001 placed')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Order 1001 placed') with timeout 1500ms\n  - waiting for getByText('Order 1001 placed')\n",
+        "snippet": "  49 |   await expect(page.getByTestId('cart-count')).toHaveText('1')\n  50 |   await page.getByRole('button', { name: 'Place order' }).click()\n> 51 |   await expect(page.getByText('Order 1001 placed')).toBeVisible()\n     |                                                     ^\n  52 | })\n  53 |",
+        "page_snapshot": "- heading \"Tiny Shop\" [level=1]\n- text: Email\n- textbox \"Email\": asha@example.com\n- button \"Sign in\"\n- status: Hello, asha\n- main:\n  - text: Search\n  - searchbox \"Search\"\n  - heading \"Products\" [level=2]\n  - list:\n    - listitem:\n      - text: Blue Mug ₹250\n      - button \"Add to cart\"\n    - listitem:\n      - text: Desk Lamp ₹1,200\n      - button \"Add to cart\"\n    - listitem:\n      - text: Notebook ₹90\n      - button \"Add to cart\"\n  - alert\n  - heading \"Cart (1)\" [level=2]\n  - list:\n    - listitem: Blue Mug × 1 at ₹250\n  - paragraph:\n    - text: \"Total:\"\n    - strong: ₹250\n  - text: Phone number\n  - textbox \"Phone number\"\n  - button \"Place order\"\n  - status: \"Order failed: Phone number is required for delivery\"",
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/",
+            "status": 200,
+            "duration_ms": 21
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/login",
+            "status": 200,
+            "duration_ms": 8
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:4310/api/products?q=",
+            "status": 200,
+            "duration_ms": 6
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/cart",
+            "status": 200,
+            "duration_ms": 12
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:4310/api/orders",
+            "status": 422,
+            "duration_ms": 13,
+            "body": "{\"error\":\"Phone number is required for delivery\"}"
+          }
+        ]
+      }
+    }
+  ]
+}
